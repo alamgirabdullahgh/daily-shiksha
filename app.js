@@ -30,7 +30,7 @@ theme(ls.get('th','auto'));$('th').onclick=()=>theme(TH[(TH.indexOf(ls.get('th',
 // ---------- মেনু ----------
 const nv=o=>{document.body.classList.toggle('nav',o);$('mb').setAttribute('aria-label',o?'মেনু বন্ধ করুন':'মেনু খুলুন')};
 $('mb').onclick=()=>nv(!document.body.classList.contains('nav'));$('scrim').onclick=()=>nv(false);
-addEventListener('keydown',e=>{if(e.key==='Escape')nv(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){nv(false);closeTip()}});
 // ---------- সহায়ক ----------
 const nz=s=>(s||'').replace(/[’ʿʾʼ`]/g,"'").normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const pron=(en,P)=>{const t=nz(en).match(/[a-z']+/g);if(!t)return '';return t.map(x=>P[x.replace(/^'+|'+$/g,'')]).filter(Boolean).join(' ')};
@@ -87,13 +87,24 @@ const longest=(t,sz,fam)=>Math.max(0,...(t||'').split(/\s+/).filter(Boolean).map
 let curFit=null;
 function fit(){if(curFit)curFit()}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
-function sheet(F,i,M,P){const x=F[i],w=x.w,a=x.a;const sh=$('sh');sh.textContent='';sh.hidden=false;
- const c=E('div','card shc');const cl=E('button','ib',null,{type:'button','aria-label':'বন্ধ করুন'});cl.innerHTML=ic('<path d="M6 6l12 12M18 6L6 18"/>');cl.onclick=()=>{sh.hidden=true};
- c.append(cl,E('div','ar sha',w.ar),E('div','shb',w.bn||'—'),E('div','she',w.en||''));
- const pr=pron(w.en,P);if(pr)c.append(E('div','shp','বাংলা উচ্চারণ: '+pr));
- c.append(E('div','lb',`মূল: ${w.root||'—'} · লেমা: ${w.lem||''}`));if(w.gr)c.append(E('div','',w.gr));
- (w.ir||[]).forEach(it=>{const r=E('div','rl');r.append(E('b','ar',it.t+' '),document.createTextNode([it.rb,it.cb,it.mb?'চিহ্ন: '+it.mb:'',it.o?'(উহ্য)':''].filter(Boolean).join(' · ')));c.append(r)});
- const g=A(`#/ayah/${a.s}/${a.a}`,'btn',[document.createTextNode(`সূরা ${surahName(M,a.s)} · আয়াত ${bd(a.a)} — অনুবাদ, ব্যাকরণ, হাদিস`)]);g.style.marginTop='12px';c.append(g);sh.append(c)}
+function closeTip(){document.querySelectorAll('.pb .tip').forEach(e=>e.remove());document.querySelectorAll('.pl .on').forEach(e=>e.classList.remove('on'))}
+// শব্দের তাহকিক: যেখানে চাপা হয়েছে ঠিক সেখানেই ছোট উইন্ডো (শুধু ওই শব্দের বিশ্লেষণ)
+function tip(pb,el,F,i,P){const same=pb.querySelector('.tip')&&pb.querySelector('.tip').dataset.i==i;closeTip();if(same)return;
+ const w=F[i].w,t=E('div','tip',null,{role:'dialog','aria-label':'শব্দের তাহকিক','data-i':i}),inn=E('div','tin'),ar=E('span','tar');
+ const cl=E('button','tx',null,{type:'button','aria-label':'বন্ধ করুন'});cl.innerHTML=ic('<path d="M6 6l12 12M18 6L6 18"/>');cl.onclick=closeTip;
+ inn.append(cl,E('div','ar ta',w.ar),E('div','tb',w.bn||'—'),E('div','te',w.en||''));
+ const pr=pron(w.en,P);if(pr)inn.append(E('div','tp',pr));
+ const row=(k,v)=>{if(!v)return;const r=E('div','tr');r.append(E('span','tk',k),E('span','tv',v));inn.append(r)};
+ row('মূল ধাতু',w.root);row('লেমা',w.lem);row('ব্যাকরণ',w.gr);
+ (w.ir||[]).forEach(it=>{const r=E('div','tr');r.append(E('span','tk ar',it.t),E('span','tv',[it.rb,it.cb,it.mb?'চিহ্ন: '+it.mb:'',it.o?'(উহ্য)':''].filter(Boolean).join(' · ')));inn.append(r)});
+ t.append(inn,ar);pb.append(t);
+ document.querySelectorAll('.pl [data-i="'+el.dataset.i+'"]').forEach(e=>e.classList.add('on'));
+ const P0=pb.getBoundingClientRect(),R=el.getBoundingClientRect(),W=Math.min(310,pb.clientWidth-10),cx=R.left-P0.left+R.width/2;
+ const left=Math.max(5,Math.min(pb.clientWidth-W-5,cx-W/2));t.style.width=W+'px';t.style.left=left+'px';
+ const h=t.offsetHeight,vh=innerHeight,below=R.bottom+10+h<=vh||R.top-10-h<0;
+ t.style.top=(below?R.bottom-P0.top+10:R.top-P0.top-10-h)+'px';t.classList.add(below?'dn':'up');
+ ar.style.left=Math.max(14,Math.min(W-14,cx-left))+'px';
+ const r2=t.getBoundingClientRect();if(r2.bottom>vh||r2.top<0)t.scrollIntoView({block:'nearest'})}
 async function reader(arg){const M=await META(),P=await PRON();let p=Math.max(1,Math.min(604,+arg||ls.get('last',{}).p||1));
  const d=await PAGE(p);if(!d){m.textContent='পৃষ্ঠা লোড হয়নি';return {title:'মুসহাফ'}}
  ls.set('last',{t:'page',p});m.textContent='';$('sh').hidden=true;
@@ -117,7 +128,7 @@ async function reader(arg){const M=await META(),P=await PRON();let p=Math.max(1,
   ['ar','bn','en','pr'].forEach((k,ri)=>cs.forEach((c,ci)=>{const e=E('div',(k==='ar'?'a ar':'b '+k)+(c.mk?' mk':'')+(ci===cs.length-1?' lc':''),c[k]);if(c.i!=null)e.dataset.i=c.i;if(c.mk){e.dataset.s=c.s;e.dataset.a=c.a}ln.append(e)}));
   pb.append(ln)});
  pz.append(pb);m.append(pz);
- pb.onclick=e=>{const c=e.target.closest('[data-i],[data-s]');if(!c)return;if(c.dataset.s){location.hash=`#/ayah/${c.dataset.s}/${c.dataset.a}`;return}sheet(F,+c.dataset.i,M,P)};
+ pb.onclick=e=>{if(e.target.closest('.tip'))return;const c=e.target.closest('[data-i],[data-s]');if(!c){closeTip();return}if(c.dataset.s){location.hash=`#/ayah/${c.dataset.s}/${c.dataset.a}`;return}tip(pb,c,F,+c.dataset.i,P)};
  curFit=async()=>{if(!pb.isConnected)return;await Promise.all([document.fonts.load('22px "Amiri Quran"','ب'),document.fonts.load('12px "Hind Siliguri"','আ')]).catch(()=>{});await document.fonts.ready;
   const W=pb.clientWidth-2;if(W<50)return;
   pb.querySelectorAll('.pl.hd').forEach(ln=>ln.style.setProperty('--hs',Math.max(14,Math.min(W/11,30))+'px'));
