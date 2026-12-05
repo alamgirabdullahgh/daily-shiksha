@@ -86,6 +86,23 @@ main{width:100%;max-width:860px;margin:0 auto;padding:16px 14px 90px;outline:0}
 .ar-row .tr{font-size:14.5px;color:var(--mu);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ayc{margin-top:14px;padding:12px}.ayh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;color:var(--pr)}.ayh .more{font-size:13px;color:var(--gd);white-space:nowrap}
 .trl{margin-top:12px;padding-top:10px;border-top:1px solid var(--bd);display:grid;gap:6px}.trl p{font-size:15px;line-height:1.7}.trl b{color:var(--pr);font-weight:600}.trl .en{color:var(--mu);font-size:14.5px}.trl .enp{color:var(--pr);font-size:14px}
+
+/* পৃষ্ঠা-পাঠ (পূর্ণ-স্ক্রিন) */
+body.rd .col{height:100vh;height:100dvh}body.rd main{padding:4px 6px calc(6px + env(safe-area-inset-bottom));max-width:1100px;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}body.rd footer.src,body.rd header.top{display:none}.mbx{display:none}@media(max-width:899px){body.rd .mbx{display:grid}}
+.pgs{margin-bottom:4px;flex:none}.pgs .ib{width:36px;height:36px;border-radius:10px}.pgs .mid{min-width:0}.pgs .mid b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pgs .mid small{font-size:12px}.pgs input{width:52px;height:36px}
+.pz{flex:1;min-height:0;overflow:hidden;border:1px solid var(--bd);border-radius:6px;background:var(--pg);box-shadow:inset 0 0 0 3px var(--pg),inset 0 0 0 4px var(--gd)}.pz.zm{overflow:auto;-webkit-overflow-scrolling:touch}
+.pb{display:grid;grid-template-rows:repeat(var(--n),1fr);padding:4px 2px;box-sizing:border-box}
+.pl{display:flex;direction:rtl;align-items:stretch;min-height:0;overflow:visible}.pl.meas .pc{flex:none}
+.pl.hd{justify-content:center;align-items:center;border-block:1px solid var(--bd);margin:1px 6px;color:var(--gd)}.hx{font-size:var(--hs,16px);line-height:1.4;white-space:nowrap}
+.pc{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;cursor:pointer;direction:rtl}
+.pc .a{font-size:calc(var(--f,1)*22px);line-height:1.35;text-align:center;white-space:nowrap;color:var(--fg)}
+.pc .b{direction:ltr;font-size:calc(var(--f,1)*12px);line-height:1.15;text-align:center;white-space:nowrap;border:1px solid var(--bd);margin-left:-1px;padding:0 calc(var(--f,1)*3px);color:var(--fg);background:var(--sh)}
+.pc .b.e{font-size:calc(var(--f,1)*10.5px);color:var(--mu);border-top:0}
+.pc:hover .b,.pc:focus .b{background:var(--hl)}
+.pc.mk{flex:0 0 auto;padding:0 3px}.pz{max-width:880px;width:100%;margin-inline:auto}.pc.mk .a{color:var(--gd)}.pc.mk .b{color:var(--gd);font-weight:600}
+#sh{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;padding:0 8px calc(8px + env(safe-area-inset-bottom));pointer-events:none}#sh[hidden]{display:none}
+.shc{pointer-events:auto;width:min(560px,100%);max-height:62vh;overflow:auto;padding:14px 16px;box-shadow:0 -6px 30px rgba(0,0,0,.25);position:relative}.shc .ib{position:absolute;right:8px;top:8px;width:34px;height:34px}
+.sha{font-size:34px;line-height:2;text-align:center}.shb{font-weight:600;text-align:center}.she{color:var(--mu);text-align:center}.shp{color:var(--pr);text-align:center;margin:4px 0 8px}
 .sp{flex:1}
 /* আয়াত-পাতা */
 .big-ar{padding:16px 14px}.big-ar .ar{font-size:clamp(26px,7vw,36px);line-height:2.15;text-align:center}
@@ -142,5 +159,6 @@ footer.src{padding:0 14px 28px;max-width:860px;margin:0 auto;color:var(--mu);fon
  <main id="m" tabindex="-1" aria-live="polite">লোড হচ্ছে…</main>
  <footer class="src">শব্দার্থ: SadaqaWorks (MIT) · ই'রাব: MASAQ (CC BY 3.0) · অনুবাদ: QuranEnc · হাদিস: fawazahmed0/hadith-api · ইংরেজি উচ্চারণ: CMUdict (BSD) থেকে আনুমানিক বাংলা রূপ।</footer>
 </div></div>
+<div id="sh" hidden></div>
 <div class="dr-ufl" id="drUfl" hidden><button class="dr-ubtn" id="drUbtn" type="button"><span class="ph" id="drUph">Update</span><span class="pt" id="drUpt"></span></button></div>
 <script src="app.js"></script><script src="update.js"></script></body></html>
