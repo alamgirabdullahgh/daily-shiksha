@@ -1,6 +1,13 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>ডেইলি শিক্ষা — কুরআন</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Amiri Quran";font-weight:400;font-display:swap;src:url(fonts/amiri-quran-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Amiri Quran";font-weight:400;font-display:swap;src:url(fonts/amiri-quran-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Hind Siliguri";font-weight:400;font-display:swap;src:url(fonts/hind-siliguri-bengali-400-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Hind Siliguri";font-weight:400;font-display:swap;src:url(fonts/hind-siliguri-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Hind Siliguri";font-weight:500;font-display:swap;src:url(fonts/hind-siliguri-bengali-500-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Hind Siliguri";font-weight:500;font-display:swap;src:url(fonts/hind-siliguri-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Hind Siliguri";font-weight:600;font-display:swap;src:url(fonts/hind-siliguri-bengali-600-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Hind Siliguri";font-weight:600;font-display:swap;src:url(fonts/hind-siliguri-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
 :root{--bg:#f4f2ec;--pg:#fffdf7;--fg:#14202b;--mu:#5d6a75;--bd:#d9d4c5;--pr:#1d4e7a;--gd:#a67c1e;--nom:#2e7d4f;--acc:#b0651a;--gen:#1d4e7a;--hl:#e7eef5;--sh:#fff}
 @media(prefers-color-scheme:dark){:root{--bg:#0d151c;--pg:#121e28;--fg:#e8e6df;--mu:#93a0ab;--bd:#263544;--pr:#7fb4e6;--gd:#d9b45a;--nom:#6fcf97;--acc:#e8a35e;--gen:#7fb4e6;--hl:#183247;--sh:#16232f}}
 *{box-sizing:border-box}html{scroll-padding-top:64px}
@@ -9,19 +16,20 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 "Hind Siliguri
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 header{position:sticky;top:0;z-index:9;background:var(--pg);border-bottom:1px solid var(--bd);padding:calc(8px + env(safe-area-inset-top)) 12px 8px;display:flex;gap:8px;align-items:center}
-header b{font-size:17px;color:var(--pr);margin-right:auto;font-weight:600}
+header b{font-size:17px;color:var(--pr);margin-right:auto;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media(max-width:420px){header{gap:5px;padding-inline:8px}header b{font-size:14.5px}header input{width:60px;padding:0 4px}.nb{min-width:34px;padding:0 6px}}
 .nb{border:1px solid var(--bd);background:var(--sh);border-radius:10px;min-width:40px;height:40px;padding:0 10px}
 header input{width:84px;height:40px;border:1px solid var(--bd);background:var(--sh);border-radius:10px;padding:0 10px;text-align:center}
 main{max-width:760px;margin:0 auto;padding:14px 12px 80px}
 .mushaf{background:var(--pg);border:1px solid var(--bd);border-radius:6px;padding:14px 10px;box-shadow:inset 0 0 0 4px var(--pg),inset 0 0 0 5px var(--gd)}
-.ln{font-size:clamp(17px,5.4vw,27px);line-height:2.15;text-align:center;white-space:nowrap;overflow:hidden}
-.ln.h{color:var(--gd);font-size:1.15em;border-block:1px solid var(--bd);margin:4px 0}
+.ln{font-size:var(--fs,clamp(17px,5.4vw,27px));line-height:2.15;text-align:center;white-space:nowrap}.ln>span{display:inline-block}
+.ln.h{color:var(--gd);border-block:1px solid var(--bd);margin:4px 0}
 .ay{margin-top:22px;background:var(--pg);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
 .ay>h3{margin:0;padding:10px 14px;font-size:15px;font-weight:600;color:var(--pr);border-bottom:1px solid var(--bd);display:flex;gap:8px;flex-wrap:wrap}
 .ay>h3 small{font-weight:400;color:var(--mu)}
 .ws{display:flex;flex-wrap:wrap;gap:6px;direction:rtl;padding:12px}
 .w{direction:ltr;text-align:center;border:1px solid var(--bd);background:var(--sh);border-radius:10px;padding:6px 8px;min-width:68px;border-bottom:3px solid var(--bd)}
-.w .ar{display:block;font-size:26px;line-height:1.7}.w span{display:block;font-size:13px;line-height:1.35}.w .e{color:var(--mu);font-size:11.5px}
+.w .ar{display:block;font-size:26px;line-height:2.1;padding-bottom:4px}.w span{display:block;font-size:13px;line-height:1.35}.w .e{color:var(--mu);font-size:11.5px}
 .w.NOM{border-bottom-color:var(--nom)}.w.ACC{border-bottom-color:var(--acc)}.w.GEN{border-bottom-color:var(--gen)}
 .w[aria-pressed=true]{background:var(--hl);border-color:var(--pr)}
 .key{padding:0 14px 8px;font-size:12px;color:var(--mu);display:flex;gap:12px;flex-wrap:wrap}.key i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
@@ -43,7 +51,7 @@ footer{max-width:760px;margin:0 auto;padding:0 12px 40px;color:var(--mu);font-si
 </style></head><body>
 <header><b>ডেইলি শিক্ষা</b><button class="nb" id="pv" aria-label="আগের পৃষ্ঠা">‹</button><input id="pn" type="number" min="1" max="604" inputmode="numeric" aria-label="পৃষ্ঠা নম্বর"><button class="nb" id="nx" aria-label="পরের পৃষ্ঠা">›</button><input id="sa" placeholder="২:২৫৫" aria-label="সূরা:আয়াতে যান" enterkeyhint="go"></header>
 <main id="m" aria-live="polite">লোড হচ্ছে…</main>
-<footer>শব্দার্থ: SadaqaWorks (MIT) · ই'রাব: MASAQ (CC BY 3.0) · অনুবাদ: QuranEnc · হাদিস: fawazahmed0/hadith-api (পাবলিক ডোমেইন)। হাদিস-লিংক স্বয়ংক্রিয় উদ্ধৃতি-মেলানো; হাতে-বাছাইগুলো আলাদা চিহ্নিত।</footer>
+<footer>শব্দার্থ: SadaqaWorks (MIT) · ই'রাব: MASAQ (CC BY 3.0) · অনুবাদ: QuranEnc · হাদিস: fawazahmed0/hadith-api (পাবলিক ডোমেইন)। ফন্ট: Amiri Quran, Hind Siliguri (OFL)। হাদিস-লিংক স্বয়ংক্রিয় উদ্ধৃতি-মেলানো; হাতে-বাছাইগুলো আলাদা চিহ্নিত।</footer>
 <script>
 const $=id=>document.getElementById(id),m=$('m'),bd=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const E=(t,c,x,a)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(a)for(const k in a)e.setAttribute(k,a[k]);return e};
@@ -54,7 +62,7 @@ function hadithPanel(a,box){box.textContent='লোড হচ্ছে…';hs(a.
  if(!L.length){box.append(E('p','em','এই আয়াতের সরাসরি উদ্ধৃতি আছে এমন হাদিস পাওয়া যায়নি। (হাদিস-মেলানো শুধু আরবি মতনে আয়াতের হুবহু উদ্ধৃতি ধরে।)'));return}
  L.forEach(h=>{const c=E('div','hd'),t=E('div','top');t.append(E('span','bk',(BK[h.b]||h.b)+' '+bd(h.n)));
   t.append(E('span','tag'+(h.how==='curated'?' cu':''),h.how==='curated'?'হাতে বাছাই':'আয়াতের উদ্ধৃতি আছে'));
-  (h.g||[]).forEach(g=>t.append(E('span','tag'+(/daif|maudu/i.test(g)?' gdw':''),GR[g]||g)));
+  [...new Set(h.g||[])].forEach(g=>t.append(E('span','tag'+(/daif|maudu/i.test(g)?' gdw':''),GR[g]||g)));
   const b=E('div');b.append(t);const tx=E('div','tx');let lg='bn';const set=l=>{lg=l;tx.className='tx'+(l==='ar'?' ar':'');tx.textContent=h[l]||'—';bt.forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l))};
   const g=E('div','lg'),bt=[['bn','বাংলা'],['en','English'],['ar','আরবি']].map(([l,n])=>{const x=E('button','',n,{'data-l':l,'aria-pressed':'false'});x.onclick=()=>set(l);g.append(x);return x});
   b.append(tx,g);if(h.note)b.append(E('div','note',h.note));c.append(b);box.append(c);set('bn')})})}
@@ -78,8 +86,13 @@ function card(a){const c=E('section','ay');c.id='a'+a.s+'_'+a.a;
  c.append(ws,k,det,tabs,pn);open('tr');return c}
 async function show(p){p=Math.max(1,Math.min(604,+p||1));$('pn').value=p;history.replaceState(0,'','#'+p);m.textContent='লোড হচ্ছে…';
  const d=await (await fetch('data/pages/'+String(p).padStart(3,'0')+'.json')).json();m.textContent='';
- const mu=E('div','mushaf');d.lines.forEach(l=>mu.append(E('div','ln ar'+(l.t==='text'?'':' h'),l.t==='basmala'?'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ':l.text)));m.append(mu);
- d.ayahs.forEach(a=>m.append(card(a)));window.scrollTo(0,0)}
+ const mu=E('div','mushaf');d.lines.forEach(l=>{const x=E('div','ln ar'+(l.t==='text'?'':' h'));x.append(E('span','',l.t==='basmala'?'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ':l.text));mu.append(x)});m.append(mu);
+ d.ayahs.forEach(a=>m.append(card(a)));fit();window.scrollTo(0,0)}
+// পুরো পৃষ্ঠায় একই মাপের হরফ: সবচেয়ে লম্বা লাইন যাতে ধরে
+async function fit(){const mu=m.querySelector('.mushaf');if(!mu)return;await document.fonts.load('27px "Amiri Quran"','ب').catch(()=>{});await document.fonts.ready;
+ mu.style.removeProperty('--fs');const L=[...mu.querySelectorAll('.ln')];if(!L.length)return;const base=parseFloat(getComputedStyle(L[0]).fontSize);
+ const r=Math.min(1,...L.map(l=>l.clientWidth/l.firstChild.getBoundingClientRect().width));if(r<1)mu.style.setProperty('--fs',Math.floor(base*r*98)/100+'px')}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
 const dig=s=>s.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
 $('pv').onclick=()=>show(+$('pn').value-1);$('nx').onclick=()=>show(+$('pn').value+1);$('pn').onchange=()=>show($('pn').value);
 $('sa').onchange=async()=>{const [s,a]=dig($('sa').value).split(/[:：]/).map(Number);if(!s||!a)return;IDX=IDX||await (await fetch('data/index.json')).json();
