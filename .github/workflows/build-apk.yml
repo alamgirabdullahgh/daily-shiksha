@@ -18,7 +18,7 @@ jobs:
       - name: Prepare web files
         run: |
           mkdir www
-          cp -r index.html update.js update.css data fonts www/
+          cp -r index.html app.js update.js update.css data fonts www/
       - name: Create Android project
         run: |
           npm init -y >/dev/null
