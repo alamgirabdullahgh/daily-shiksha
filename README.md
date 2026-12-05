@@ -10,7 +10,7 @@
 ## অ্যান্ড্রয়েড অ্যাপ (APK)
 - main-এ পুশ হলে `.github/workflows/build-apk.yml` APK বানিয়ে Releases-এ `Daily-Shiksha.apk` প্রকাশ করে (সংস্করণ `1.0.<run>`, versionCode `100+run`)।
 - অ্যাপের নিজের আপডেট ডেইলি রুকিয়া থেকে নেওয়া: `native/` (UpdaterPlugin, BgUpdater, UpdateService …) ও `update.js`/`update.css`।
-- সাইনিং কী `native/ds.keystore` শুধু ডেইলি শিক্ষার। এটা বদলালে বা হারালে পুরনো অ্যাপের ওপর আপডেট বসবে না। রিপো পাবলিক, তাই কী ও পাসওয়ার্ড (workflow-তে) সবাই দেখতে পায়।
+- সাইনিং কী ও পাসওয়ার্ড রিপোতে নেই; GitHub Secrets-এ আছে (`KEYSTORE_B64`, `KS_PASS`, `KEY_ALIAS`, `KEY_PASS`)। এই কী বদলালে বা হারালে পুরনো অ্যাপের ওপর আপডেট বসবে না, তাই Secrets সংরক্ষিত রাখুন।
 
 ## অবস্থা
 - **হাদিস ট্যাব:** আয়াতের হুবহু উদ্ধৃতি (৬+ শব্দ) ধরে ছয় কিতাবের ১৯৭৯টি লিংক, `tools/link_hadith.py` → `data/hadith/`। উৎস [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api) (Unlicense)। বিষয়ভিত্তিক মিল নেই (৪:৫৯-এর দুটি হাতে-বাছাই বাদে)।
