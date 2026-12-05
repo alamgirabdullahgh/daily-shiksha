@@ -32,11 +32,12 @@ async function show(p){p=Math.max(1,Math.min(604,+p||1));$('pn').value=p;locatio
    b.onclick=()=>{const on=!b.classList.contains('on');ws.querySelectorAll('.w').forEach(x=>x.classList.remove('on'));if(on)b.classList.add('on');
     info.textContent='';const rs=a.rel.filter(r=>r.from.concat(r.to).includes(w.i));if(!on)return;
     info.append(E('div','dr',`মূল: ${w.root||'—'} · লেমা: ${w.lem||''}`));
+    (w.ir||[]).forEach(it=>{const t=[it.rb||'',it.cb||'',it.mb?'চিহ্ন: '+it.mb:'',it.k?'মুযাফ':'',it.o?'(উহ্য)':'',it.pfb?'বাক্যাংশ: '+it.pfb:''].filter(Boolean).join(' · ');const x=E('div','rl');x.append(E('b','ar',it.t+' '),E('span','ar',[it.r,it.c,it.m].filter(Boolean).join(' · ')),document.createTextNode(' — '+t));info.append(x)});
     rs.forEach(r=>{const x=E('div','rl');x.append(E('b','',r.type+(r.conf?' ('+r.conf+')':'')),document.createTextNode(' — '+r.bn+' | '+r.en));info.append(x)})};
    ws.append(b)});
   c.append(ws,info);
   if(a.trBn||a.trEn)c.append(E('div','tr','বাংলা: '+a.trBn),E('div','tr','English: '+a.trEn));
-  if(a.rel.length){const dt=document.createElement('details');dt.append(E('summary','','ব্যাকরণ-সম্পর্ক ('+bd(a.rel.length)+') — স্বয়ংক্রিয় খসড়া'));a.rel.forEach(r=>{const x=E('div','rl');const f=a.words.filter(w=>r.from.includes(w.i)).map(w=>w.ar).join(' ')+' ← → '+a.words.filter(w=>r.to.includes(w.i)).map(w=>w.ar).join(' ');x.append(E('b','',r.type+(r.conf?' ('+r.conf+')':'')+': '),E('span','ar',f),document.createTextNode(' — '+r.bn+' | '+r.en));dt.append(x)});c.append(dt)}
+  if(a.rel.length){const dt=document.createElement('details');dt.append(E('summary','','ব্যাকরণ-সম্পর্ক ('+bd(a.rel.length)+')'+(a.irab==='masaq'?' — ই\'রাব: MASAQ (বিশেষজ্ঞ-যাচাই); সংযোগ: নিয়মে অনুমান':' — স্বয়ংক্রিয় খসড়া, যাচাই-না-করা')));a.rel.forEach(r=>{const x=E('div','rl');const f=a.words.filter(w=>r.from.includes(w.i)).map(w=>w.ar).join(' ')+' ← → '+a.words.filter(w=>r.to.includes(w.i)).map(w=>w.ar).join(' ');x.append(E('b','',r.type+(r.conf?' ('+r.conf+')':'')+': '),E('span','ar',f),document.createTextNode(' — '+r.bn+' | '+r.en));dt.append(x)});c.append(dt)}
   m.append(c)});window.scrollTo(0,0)}
 $('pv').onclick=()=>show(+$('pn').value-1);$('nx').onclick=()=>show(+$('pn').value+1);$('pn').onchange=()=>show($('pn').value);
 $('gc').onclick=async()=>{const [s,a]=$('sa').value.split(':').map(Number);if(!s||!a)return;IDX=IDX||await (await fetch('data/index.json')).json();
