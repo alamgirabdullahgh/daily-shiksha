@@ -63,4 +63,90 @@ def main():
         out[w]=p
     json.dump(out,open(ROOT+'/data/pron.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
     print(len(out),'শব্দ; নিয়ম-ছাড়া',len(miss),miss[:60])
+
+# ===================== দ্বিতীয় সংস্করণ: উন্নত নিয়ম =====================
+import unicodedata
+def norm(x):
+    x=re.sub(r"[’ʿʾʼ`]","'",x)
+    x=''.join(c for c in unicodedata.normalize('NFKD',x) if unicodedata.category(c)!='Mn')
+    return x.encode('ascii','ignore').decode().lower().strip("'")
+STOPS={'P','T','K','M','N','L','W','F'}
+def conv2(ph):
+    st=[re.sub(r'\d','',p) for p in ph];n=len(st);o='';prevC=False;i=0
+    isV=lambda k:0<=k<n and st[k] in VI
+    nsyl=sum(1 for p in st if p in VI)
+    while i<n:
+        p=st[i];first=i==0;last=i==n-1;stress=ph[i][-1] if ph[i][-1].isdigit() else ''
+        if p=='W' and i+1<n and st[i+1] in ('IH','IY'):
+            o+=('ুই' if prevC else 'উই');prevC=False;i+=2;continue
+        if p=='Y' and i+1<n and st[i+1]=='UW':
+            o+=('িউ' if prevC else 'ইউ');prevC=False;i+=2;continue
+        if p in VI:
+            if p=='AH' and stress=='0' and i==1 and not last:
+                prevC=False;i+=1;continue
+            if p=='AH' and stress=='0' and not first and not last:
+                if prevC:o+='ে'
+                else:o+='এ'
+                prevC=False;i+=1;continue
+            if p=='AA' and nsyl==1 and i+1<n and st[i+1] not in ('R',) and not last:
+                o+=('' if prevC else 'অ');prevC=False;i+=1;continue
+            if p=='AO' and i+1<n and st[i+1]=='R':
+                o+=('ো' if prevC else 'ও');prevC=False;i+=1;continue
+            if p=='ER' and not last and not isV(i+1):
+                o+=('ার্' if prevC else 'আর্');prevC=False;i+=1;continue
+            if p=='EY' and last:
+                o+=('ে' if prevC else 'এ');prevC=False;i+=1;continue
+            o+=VS[p] if prevC else VI[p];prevC=False;i+=1;continue
+        if p=='NG':o+='ং';prevC=False;i+=1;continue
+        if p=='Z' and last:p='S'
+        if prevC:
+            prev=st[i-1];nxt_v=isV(i+1)
+            join=(not nxt_v) or (prev=='S' and p in STOPS) or (p in ('R','L') and prev not in ('R','L')) or (prev in ('R','L','N','M') and not nxt_v)
+            if join:o+='্'
+        o+=CON[p];prevC=True;i+=1
+    return o
+FW={'the':'দ্য','of':'অফ','and':'অ্যান্ড','a':'এ','an':'অ্যান','to':'টু','in':'ইন','is':'ইজ','it':'ইট','that':'দ্যাট','for':'ফর','you':'ইউ','your':'ইয়োর','they':'দে','them':'দেম','their':'দেয়ার','there':'দেয়ার','then':'দেন','than':'দ্যান','this':'দিস','these':'দিজ','those':'দোজ','who':'হু','whom':'হুম','whose':'হুজ','what':'হোয়াট','when':'হোয়েন','which':'হুইচ','where':'হোয়ার','why':'হোয়াই','how':'হাউ','will':'উইল','with':'উইথ','we':'উই','he':'হি','she':'শি','him':'হিম','his':'হিজ','her':'হার','be':'বি','been':'বিন','are':'আর','were':'ওয়ার','was':'ওয়াজ','am':'অ্যাম','have':'হ্যাভ','has':'হ্যাজ','had':'হ্যাড','do':'ডু','does':'ডাজ','did':'ডিড','not':'নট','no':'নো','so':'সো','but':'বাট','if':'ইফ','or':'অর','as':'অ্যাজ','at':'অ্যাট','by':'বাই','on':'অন','from':'ফ্রম','i':'আই','me':'মি','my':'মাই','our':'আওয়ার','us':'আস','all':'অল','one':'ওয়ান','two':'টু','god':'গড','lord':'লর্ড','allah':'আল্লাহ','allahs':'আল্লাহর','o':'ও','said':'সেইড','say':'সে','may':'মে','made':'মেইড','can':'ক্যান','would':'উড','could':'কুড','should':'শুড','shall':'শ্যাল','must':'মাস্ট','upon':'আপন','about':'অ্যাবাউট','over':'ওভার','after':'আফটার','before':'বিফোর','between':'বিটুইন','among':'অ্যামাং','against':'অ্যাগেইনস্ট','until':'আনটিল','whoever':'হুএভার','whatever':'হোয়াটএভার','any':'এনি','every':'এভরি','people':'পিপল','earth':'আর্থ','heavens':'হেভেনস','evil':'ইভিল','great':'গ্রেট','came':'কেইম','give':'গিভ','given':'গিভেন','take':'টেইক','come':'কাম','forth':'ফোর্থ','nay':'নে','indeed':'ইনডিড','surely':'শিওরলি','truth':'ট্রুথ','righteous':'রাইটিয়াস','messenger':'মেসেঞ্জার','messengers':'মেসেঞ্জার্স','punishment':'পানিশমেন্ট','mercy':'মার্সি','merciful':'মার্সিফুল','fear':'ফিয়ার','clear':'ক্লিয়ার','near':'নিয়ার','fire':'ফায়ার','hearts':'হার্টস','book':'বুক','thing':'থিং','bring':'ব্রিং','ask':'আস্ক','return':'রিটার্ন','reward':'রিওয়ার্ড','worship':'ওয়ার্শিপ','ones':'ওয়ানস','mankind':'ম্যানকাইন্ড','themselves':'দেমসেলভস','therein':'দেয়ারইন','besides':'বিসাইডস','certainly':'সার্টেইনলি','signs':'সাইনস','deeds':'ডিডস','created':'ক্রিয়েটেড','revealed':'রিভিলড','used':'ইউজড','way':'ওয়ে','away':'অ্যাওয়ে','down':'ডাউন','out':'আউট','like':'লাইক','life':'লাইফ','only':'ওনলি','while':'হোয়াইল','its':'ইটস','wills':'উইলস','verses':'ভার্সেস','musa':'মূসা','believe':'বিলিভ','believers':'বিলিভার্স','disbelievers':'ডিসবিলিভার্স','disbelieve':'ডিসবিলিভ','day':'ডে','see':'সি','know':'নো','good':'গুড','sent':'সেন্ট','while':'হোয়াইল','whom':'হুম','muhammad':'মুহাম্মাদ','isa':'ঈসা','ibrahim':'ইবরাহীম','ismail':'ইসমাঈল','ishaq':'ইসহাক','harun':'হারূন','jesus':'জিসাস','moses':'মোজেস','abraham':'আব্রাহাম','quran':'কুরআন','islam':'ইসলাম','muslim':'মুসলিম','muslims':'মুসলিমস','paradise':'প্যারাডাইস','hell':'হেল','hellfire':'হেলফায়ার','satan':'শয়তান','shaitan':'শয়তান','angels':'এঞ্জেলস','angel':'এঞ্জেল','prophet':'প্রফেট','prophets':'প্রফেটস','prayer':'প্রেয়ার','entirely':'এনটায়ারলি','especially':'এসপেশিয়ালি','forgiving':'ফরগিভিং','forgive':'ফরগিভ','forgiveness':'ফরগিভনেস','promise':'প্রমিস','promised':'প্রমিসড','guided':'গাইডেড','wrongdoers':'রংডুয়ার্স','prayers':'প্রেয়ার্স','al':'আল','thus':'দাস','null':'নাল','power':'পাওয়ার','hour':'আওয়ার','fire':'ফায়ার','year':'ইয়ার','years':'ইয়ার্স','hear':'হিয়ার','here':'হিয়ার','sufficient':'সাফিশিয়েন্ট','patient':'পেশেন্ট','family':'ফ্যামিলি','able':'এইবল','little':'লিটল','example':'এগজ্যাম্পল','establish':'এস্ট্যাবলিশ','resurrection':'রেজারেকশন','provision':'প্রোভিশন','religion':'রিলিজিয়ন','creation':'ক্রিয়েশন','hereafter':'হিয়ারআফটার','knowledge':'নলেজ','guidance':'গাইডেন্স','gracious':'গ্রেশাস','powerful':'পাওয়ারফুল','painful':'পেইনফুল'}
+MAN.update(FW)
+_g2p=None
+def g2p_word(w):
+    global _g2p
+    if _g2p is None:
+        from g2p_en import G2p;_g2p=G2p()
+    ph=[p for p in _g2p(w) if re.match(r'^[A-Z]+\d?$',p)]
+    return conv2(ph) if ph else crude(w)
+REP=[('আউআর','আওয়ার'),('াউআর','াওয়ার'),('াইআর','ায়ার'),('াইএ','ায়ে'),('ুআর','ুয়ার'),('োআর','োয়ার'),('ইআর','ইয়ার'),('িআল','িয়াল'),('িএ','িয়ে'),('ফেল্','ফুল্'),('াইইং','াইং')]
+def post(r,w):
+    for a,b in REP:r=r.replace(a,b)
+    if w.endswith('ful') and r.endswith('ফেল'):r=r[:-3]+'ফুল'
+    if w.endswith('fully') and r.endswith('ফেলি'):r=r[:-4]+'ফুলি'
+    return r
+def pron2(w):
+    r=_pron2(w);return r if w in FW else post(r,w)
+def _pron2(w):
+    if w in MAN:return MAN[w]
+    if w in D:
+        r=conv2(D[w][0])
+        if w in ZKEEP and r.endswith('স'):r=r[:-1]+'জ'
+        return r
+    for suf,b in (("'s",'স'),("s'",'স'),('ers','ার্স'),('ing','িং'),('ed','েড'),('er','ার'),('ly','লি'),('ness','নেস'),('es','স'),('s','স'),('d','ড'),('ment','মেন্ট')):
+        if w.endswith(suf) and len(w)-len(suf)>=3:
+            st=w[:-len(suf)]
+            for c in (st,st+'e'):
+                if c in MAN:return MAN[c]+b
+                if c in D:return pron2(c)+b
+    w2=w.replace("'",'')
+    if w2 in D:return pron2(w2)
+    return g2p_word(w2)
+def tokens(text):
+    return [t for t in re.findall(r"[a-z']+",norm(text)) if t.strip("'")]
+def main():
+    c=collections.Counter()
+    for f in glob.glob(ROOT+'/data/pages/*.json'):
+        for a in json.load(open(f,encoding='utf8'))['ayahs']:
+            for w in a['words']:
+                for t in tokens(w.get('en') or ''):c[t.strip("'")]+=1
+            for t in tokens(a.get('trEn') or ''):c[t.strip("'")]+=1
+    out={w:pron2(w) for w in sorted(c) if w}
+    json.dump(out,open(ROOT+'/data/pron.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+    print(len(out),'শব্দ')
 if __name__=='__main__':main()
