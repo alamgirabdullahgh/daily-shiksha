@@ -1,0 +1,156 @@
+// ডেইলি শিক্ষা — অ্যাপ (হোম, সূরা, পারা, পাঠ, আয়াত-পাতা)
+(()=>{
+const $=id=>document.getElementById(id),m=$('m');
+const bd=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),ard=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const dig=s=>s.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const E=(t,c,x,a)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(a)for(const k in a)e.setAttribute(k,a[k]);return e};
+const A=(href,c,kids)=>{const a=E('a',c,null,{href});(kids||[]).forEach(k=>a.append(k));return a};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const J=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+const cache={};const memo=(k,f)=>cache[k]||(cache[k]=f());
+const META=()=>memo('meta',()=>J('data/meta.json'));
+const IDX=()=>memo('idx',()=>J('data/index.json'));
+const PRON=()=>memo('pron',()=>J('data/pron.json').then(x=>x||{}));
+const PAGE=p=>memo('p'+p,()=>J('data/pages/'+String(p).padStart(3,'0')+'.json'));
+const HS=s=>memo('h'+s,()=>J('data/hadith/'+String(s).padStart(3,'0')+'.json').then(x=>x||{}));
+const BK={bukhari:'সহীহ বুখারী',muslim:'সহীহ মুসলিম',abudawud:'সুনান আবু দাউদ',tirmidhi:"জামে' তিরমিযী",nasai:'সুনান নাসাঈ',ibnmajah:'সুনান ইবনু মাজাহ'};
+const GR={Sahih:'সহীহ',Hasan:'হাসান',Daif:"দ'ঈফ",'Hasan Sahih':'হাসান সহীহ','Sahih Lighairihi':'সহীহ লিগাইরিহী',Maudu:'মাওযূ'};
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const NAV=[['#/','হোম',ic('<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>')],
+ ['#/surah','সূরা',ic('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>')],
+ ['#/juz','পারা',ic('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>')],
+ ['#/page','মুসহাফ (পৃষ্ঠা)',ic('<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>')],
+ ['#/saved','সংরক্ষিত',ic('<path d="M6 3h12v18l-6-4-6 4z"/>')],
+ ['#/about','সম্পর্কে ও উৎস',ic('<circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v5h1"/>')]];
+const nav=$('nav');NAV.forEach(([h,t,i])=>{const a=A(h,'',[]);a.innerHTML=i;a.append(E('span','',t));a.dataset.h=h;nav.append(a)});
+// ---------- থিম ----------
+const TH=['auto','light','dark'],THN={auto:'স্বয়ংক্রিয়',light:'দিন',dark:'রাত'};
+function theme(t){if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);$('thv').textContent=THN[t];ls.set('th',t)}
+theme(ls.get('th','auto'));$('th').onclick=()=>theme(TH[(TH.indexOf(ls.get('th','auto'))+1)%3]);
+// ---------- মেনু ----------
+const nv=o=>{document.body.classList.toggle('nav',o);$('mb').setAttribute('aria-label',o?'মেনু বন্ধ করুন':'মেনু খুলুন')};
+$('mb').onclick=()=>nv(!document.body.classList.contains('nav'));$('scrim').onclick=()=>nv(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')nv(false)});
+// ---------- সহায়ক ----------
+const pron=(en,P)=>{const t=(en||'').match(/[A-Za-z']+/g);if(!t)return '';const o=t.map(x=>P[x.toLowerCase()]).filter(Boolean);return o.join(' ')};
+const surahName=(M,s)=>M.surahs[s-1].bn;
+const pageOf=async(s,a)=>{const I=await IDX();const r=I.find(x=>(x.from[0]<s||(x.from[0]==s&&x.from[1]<=a))&&(x.to[0]>s||(x.to[0]==s&&x.to[1]>=a)));return r?r.page:1};
+const ayText=(a)=>a.words.map(w=>w.ar).join(' ')+' ﴿'+ard(a.a)+'﴾';
+const stripNo=s=>(s||'').replace(/^[০-৯\d]+\s*[.।]\s*/,'');
+async function loadAyah(s,a){const p=await pageOf(s,a);let parts=[];
+ for(const q of [p-1,p,p+1]){if(q<1||q>604)continue;const d=await PAGE(q);if(!d)continue;d.ayahs.filter(x=>x.s==s&&x.a==a).forEach(x=>parts.push({q,x}))}
+ if(!parts.length)return null;const base=parts[0].x,seen=new Set(),words=[];
+ parts.sort((u,v)=>u.q-v.q).forEach(({x})=>x.words.forEach(w=>{const k=w.i+'|'+w.ar;if(!seen.has(k)){seen.add(k);words.push(w)}}));
+ const pick=k=>(parts.map(z=>z.x[k]).find(v=>v&&(!Array.isArray(v)||v.length))||(Array.isArray(base[k])?[]:''));
+ return {s,a,page:p,words,trBn:pick('trBn'),trEn:pick('trEn'),rel:parts.flatMap(z=>z.x.rel||[]),irab:base.irab}}
+const saved=()=>ls.get('saved',[]);
+const isSaved=k=>saved().includes(k);
+function toggleSaved(k){const L=saved(),i=L.indexOf(k);if(i<0)L.unshift(k);else L.splice(i,1);ls.set('saved',L);return i<0}
+// ---------- পাতা: হোম ----------
+async function home(){const M=await META();const last=ls.get('last',null);
+ const w=E('div');
+ const h=E('section','card hero');h.append(E('span','ar','﷽'),E('h2','','আসসালামু আলাইকুম'));
+ if(last){const nm=last.s?`সূরা ${surahName(M,last.s)}`:'';h.append(E('div','big','পড়া চালিয়ে যান'),E('p','',(last.t==='ayah'?`${nm} · আয়াত ${bd(last.a)}`:`মুসহাফ পৃষ্ঠা ${bd(last.p)}`)));const b=A(last.t==='ayah'?`#/ayah/${last.s}/${last.a}`:`#/page/${last.p}`,'btn',[document.createTextNode('চালিয়ে যান')]);b.style.marginTop='14px';h.append(b)}
+ else{h.append(E('div','big','শব্দে শব্দে কুরআন শিখুন'),E('p','','প্রতিটি শব্দের অর্থ, বাংলা উচ্চারণ ও ব্যাকরণসহ'));const b=A('#/page/1','btn',[document.createTextNode('সূরা ফাতিহা থেকে শুরু')]);b.style.marginTop='14px';h.append(b)}
+ w.append(h);
+ w.append(E('h2','sec','আজকের আয়াত'));const ad=E('section','card ayd');ad.textContent='লোড হচ্ছে…';w.append(ad);
+ (async()=>{const day=Math.floor(Date.now()/864e5);let n=day%6236,s=1;for(const x of M.surahs){if(n<x.ay){s=x.n;break}n-=x.ay}
+  const a=await loadAyah(s,n+1);ad.textContent='';if(!a){ad.append(E('p','em','আয়াত লোড হয়নি'));return}
+  ad.append(E('div','ar',ayText(a)),E('p','tr',stripNo(a.trBn)),(()=>{const r=E('div','ref');r.append(E('span','',`সূরা ${surahName(M,s)} · ${bd(s)}:${bd(a.a)}`));r.append(A(`#/ayah/${s}/${a.a}`,'btn o',[document.createTextNode('শব্দার্থ দেখুন')]));return r})())})();
+ w.append(E('h2','sec','ব্রাউজ করুন'));const g=E('div','grid g4');
+ [['#/surah','سورة','সূরা','১১৪টি সূরা'],['#/juz','جزء','পারা','৩০টি পারা'],['#/page','صفحة','মুসহাফ','৬০৪ পৃষ্ঠা'],['#/saved','علامة','সংরক্ষিত',bd(saved().length)+'টি আয়াত']].forEach(([h2,ar,t,s2])=>{const a=A(h2,'card tile',[E('span','ar',ar),E('b','',t),E('small','',s2)]);g.append(a)});w.append(g);
+ w.append(E('h2','sec','সরাসরি যান'));const j=E('section','card jump');
+ const mk=(lbl,ph,mode,fn)=>{const d=E('div');d.append(E('label','',lbl));const r=E('div','row'),i=E('input','',null,{placeholder:ph,inputmode:mode,'aria-label':lbl,enterkeyhint:'go'}),b=E('button','btn','যান');b.onclick=()=>fn(dig(i.value.trim()));i.onkeydown=e=>{if(e.key==='Enter')fn(dig(i.value.trim()))};r.append(i,b);d.append(r);j.append(d)};
+ mk('সূরা:আয়াত','২:২৫৫','text',v=>{const [s,a]=v.split(/[:：]/).map(Number);if(s>=1&&s<=114&&a>=1&&a<=M.surahs[s-1].ay)location.hash=`#/ayah/${s}/${a}`});
+ mk('পৃষ্ঠা নম্বর (১–৬০৪)','৫০','numeric',v=>{const p=+v;if(p>=1&&p<=604)location.hash='#/page/'+p});
+ w.append(j);
+ w.append(E('h2','sec','প্রতিটি আয়াতে যা পাবেন'));const f=E('section','card feat');
+ [['শব্দার্থ','আরবি শব্দ, বাংলা ও ইংরেজি অর্থ, বাংলা উচ্চারণ'],['অনুবাদ','বাংলা ও ইংরেজি পূর্ণ অনুবাদ'],['ব্যাকরণ',"ই'রাব, মূল ধাতু, শব্দের সম্পর্ক"],['হাদিস','আয়াতের উদ্ধৃতি আছে এমন হাদিস']].forEach(([a,b])=>{const d=E('div');d.append(E('i','',a),E('span','',b));f.append(d)});w.append(f);
+ m.textContent='';m.append(w);return {title:'ডেইলি শিক্ষা'}}
+// ---------- সূরা, পারা ----------
+async function surahs(){const M=await META();m.textContent='';
+ const sf=E('div','sf'),inp=E('input','',null,{type:'search',placeholder:'সূরার নাম বা নম্বর খুঁজুন','aria-label':'সূরা খুঁজুন'});sf.append(inp);
+ const L=E('div','list two');
+ const draw=()=>{const q=dig(inp.value.trim().toLowerCase());L.textContent='';let n=0;M.surahs.filter(s=>!q||String(s.n)===q||s.bn.toLowerCase().includes(q)||(s.ar||'').includes(q)).forEach(s=>{n++;L.append(A('#/page/'+s.p,'card li',[E('span','no',bd(s.n)),(()=>{const t=E('div','t');t.append(E('b','',s.bn),E('small','',`${bd(s.ay)} আয়াত · পৃষ্ঠা ${bd(s.p)}`));return t})(),E('span','ar',(s.ar||'').replace('سورة ',''))]))});if(!n)L.append(E('p','em','কোনো সূরা মেলেনি'))};
+ inp.oninput=draw;draw();m.append(sf,L);return {title:'সূরা'}}
+async function juz(){const M=await META();m.textContent='';const L=E('div','list two');
+ M.juz.forEach((p,i)=>{const sn=[...M.surahs].filter(s=>s.p<=p).pop();const end=(M.juz[i+1]||605)-1;L.append(A('#/page/'+p,'card li',[E('span','no',bd(i+1)),(()=>{const t=E('div','t');t.append(E('b','',`পারা ${bd(i+1)}`),E('small','',`পৃষ্ঠা ${bd(p)}–${bd(end)} · সূরা ${sn.bn}`));return t})()]))});
+ m.append(L);return {title:'পারা'}}
+// ---------- পাঠ-পাতা ----------
+async function fit(){const mu=m.querySelector('.mushaf');if(!mu)return;await document.fonts.load('27px "Amiri Quran"','ب').catch(()=>{});await document.fonts.ready;
+ mu.style.removeProperty('--fs');const L=[...mu.querySelectorAll('.ln')];if(!L.length)return;const base=parseFloat(getComputedStyle(L[0]).fontSize);
+ const r=Math.min(1,...L.map(l=>l.clientWidth/l.firstChild.getBoundingClientRect().width));if(r<1)mu.style.setProperty('--fs',Math.floor(base*r*98)/100+'px')}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
+async function reader(arg){const M=await META();let p=Math.max(1,Math.min(604,+arg||ls.get('last',{}).p||1));
+ const d=await PAGE(p);if(!d){m.textContent='পৃষ্ঠা লোড হয়নি';return {title:'মুসহাফ'}}
+ ls.set('last',{t:'page',p});m.textContent='';
+ const first=d.ayahs[0],sn=[...M.surahs].filter(s=>s.p<=p).pop(),jz=M.juz.filter(x=>x<=p).length;
+ const pg=E('div','pager');
+ const bk=A('#/page/'+(p-1),'ib',[]),fw=A('#/page/'+(p+1),'ib',[]);bk.innerHTML=ic('<path d="M15 5l-7 7 7 7"/>');fw.innerHTML=ic('<path d="M9 5l7 7-7 7"/>');bk.setAttribute('aria-label','আগের পৃষ্ঠা');fw.setAttribute('aria-label','পরের পৃষ্ঠা');
+ if(p<=1)bk.style.visibility='hidden';if(p>=604)fw.style.visibility='hidden';
+ const mid=E('div','mid');mid.append(E('b','',`পৃষ্ঠা ${bd(p)}`),E('small','',`সূরা ${sn.bn} · পারা ${bd(jz)}`));
+ const gi=E('input','',null,{type:'number',min:1,max:604,inputmode:'numeric','aria-label':'পৃষ্ঠা নম্বরে যান',value:p});gi.onchange=()=>{const v=+gi.value;if(v>=1&&v<=604)location.hash='#/page/'+v};
+ pg.append(bk,mid,gi,fw);m.append(pg);
+ const mu=E('div','mushaf');d.lines.forEach(l=>{const x=E('div','ln ar'+(l.t==='text'?'':' h'));x.append(E('span','',l.t==='basmala'?'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ':l.text));mu.append(x)});m.append(mu);
+ m.append(E('h2','sec','এই পৃষ্ঠার আয়াত — চাপ দিলে শব্দার্থ, অনুবাদ, ব্যাকরণ ও হাদিস'));
+ d.ayahs.forEach(a=>{const r=A(`#/ayah/${a.s}/${a.a}`,'card ar-row',[]);const h=E('div','hd2');h.append(E('span','no',bd(a.a)),E('span','',`সূরা ${surahName(M,a.s)} · ${bd(a.s)}:${bd(a.a)}`+(a.part!=='full'?' (অংশ)':'')));
+  r.append(h,E('div','ar',a.words.map(w=>w.ar).join(' ')),E('div','tr',stripNo(a.trBn)));m.append(r)});
+ fit();return {title:`মুসহাফ · পৃষ্ঠা ${bd(p)}`}}
+async function pagePicker(){const l=ls.get('last',{}).p||1;return reader(l)}
+// ---------- আয়াত-পাতা ----------
+function hadithPanel(a,box){box.textContent='লোড হচ্ছে…';HS(a.s).then(d=>{box.textContent='';const L=d[a.a]||[];
+ if(!L.length){box.append(E('p','em','এই আয়াতের সরাসরি উদ্ধৃতি আছে এমন হাদিস পাওয়া যায়নি। (হাদিস-মেলানো শুধু আরবি মতনে আয়াতের হুবহু উদ্ধৃতি ধরে।)'));return}
+ L.forEach(h=>{const c=E('div','hd'),t=E('div','tp');t.append(E('span','bk',(BK[h.b]||h.b)+' '+bd(h.n)));
+  t.append(E('span','tag'+(h.how==='curated'?' cu':''),h.how==='curated'?'হাতে বাছাই':'আয়াতের উদ্ধৃতি আছে'));
+  [...new Set(h.g||[])].forEach(g=>t.append(E('span','tag'+(/daif|maudu/i.test(g)?' gdw':''),GR[g]||g)));
+  const b=E('div');b.append(t);const tx=E('div','tx');const bt=[];const set=l=>{tx.className='tx'+(l==='ar'?' ar':'');tx.textContent=h[l]||'—';bt.forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l))};
+  const g=E('div','lg');[['bn','বাংলা'],['en','English'],['ar','আরবি']].forEach(([l,n])=>{const x=E('button','',n,{'data-l':l,'aria-pressed':'false',type:'button'});x.onclick=()=>set(l);g.append(x);bt.push(x)});
+  b.append(tx,g);if(h.note)b.append(E('div','note',h.note));c.append(b);box.append(c);set('bn')})})}
+function irabPanel(a,box){const ok=a.irab==='masaq';box.append(E('p','lb',ok?"ই'রাব: MASAQ (বিশেষজ্ঞ-যাচাই) · শব্দের সংযোগ: নিয়মে অনুমান":"এই আয়াতে ই'রাব যাচাই-না-করা"));
+ if(!a.rel||!a.rel.length){box.append(E('p','em','কোনো সম্পর্ক নেই'));return}
+ const c=E('div','card');c.style.padding='6px 14px';a.rel.forEach(r=>{const x=E('div','rl'),f=a.words.filter(w=>r.from.includes(w.i)).map(w=>w.ar).join(' '),t=a.words.filter(w=>r.to.includes(w.i)).map(w=>w.ar).join(' ');
+  x.append(E('b','',r.type+(r.conf?' ('+r.conf+')':'')+': '),E('span','ar',f+' ⟷ '+t),document.createTextNode(' — '+r.bn));c.append(x)});box.append(c)}
+async function ayah(s,a){const M=await META(),P=await PRON();s=+s;a=+a;
+ const y=await loadAyah(s,a);if(!y){m.textContent='আয়াত পাওয়া যায়নি';return {title:'আয়াত'}}
+ ls.set('last',{t:'ayah',s,a,p:y.page});const key=s+':'+a;m.textContent='';
+ const top=E('div','pager');const mid=E('div','mid');mid.append(E('b','',`সূরা ${surahName(M,s)}`),E('small','',`আয়াত ${bd(a)} / ${bd(M.surahs[s-1].ay)}`));
+ const nxt=(ds)=>{let ns=s,na=a+ds;if(na<1){ns--;if(ns<1)return null;na=M.surahs[ns-1].ay}else if(na>M.surahs[s-1].ay){ns++;if(ns>114)return null;na=1}return `#/ayah/${ns}/${na}`};
+ const pv=nxt(-1),nx=nxt(1);const L=(h,rot,lbl)=>{const e=h?A(h,'ib',[]):E('span','ib');e.innerHTML=ic(rot?'<path d="M9 5l7 7-7 7"/>':'<path d="M15 5l-7 7 7 7"/>');e.setAttribute('aria-label',lbl);if(!h)e.style.visibility='hidden';return e};
+ const sv=E('button','ib bm',null,{type:'button','aria-label':'সংরক্ষণ করুন','aria-pressed':String(isSaved(key))});sv.innerHTML=ic('<path d="M6 3h12v18l-6-4-6 4z"/>');sv.onclick=()=>{const on=toggleSaved(key);sv.setAttribute('aria-pressed',String(on))};
+ top.append(L(pv,false,'আগের আয়াত'),mid,sv,L(nx,true,'পরের আয়াত'));m.append(top);
+ const big=E('section','card big-ar');big.append(E('div','ar',ayText(y)));m.append(big);
+ const tabs=E('div','opts',null,{role:'tablist','aria-label':'আয়াতের অপশন'}),pn=E('div','pn',null,{role:'tabpanel'});
+ const T=[['w','শব্দার্থ','অর্থ ও উচ্চারণ'],['t','অনুবাদ','বাংলা ও English'],['g','ব্যাকরণ',"ই'রাব"],['h','হাদিস','সংশ্লিষ্ট']];
+ const open=t=>{tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.t===t)));pn.textContent='';ls.set('tab',t);
+  if(t==='w'){const ws=E('div','ws'),det=E('div','det');det.hidden=true;
+   y.words.forEach(w=>{const cs=['NOM','ACC','GEN'].find(k=>(w.tags||[]).includes(k))||'',b=E('button','w '+cs,null,{'aria-pressed':'false',type:'button'});
+    b.append(E('span','ar',w.ar),E('span','b',w.bn||'—'),E('span','e',w.en||''));const pr=pron(w.en,P);if(pr)b.append(E('span','p','উচ্চারণ: '+pr));
+    b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';ws.querySelectorAll('.w').forEach(x=>x.setAttribute('aria-pressed','false'));det.hidden=!on;if(!on)return;b.setAttribute('aria-pressed','true');det.textContent='';
+     det.append(E('div','lb',`মূল: ${w.root||'—'} · লেমা: ${w.lem||''}`));if(w.gr)det.append(E('div','',w.gr));
+     (w.ir||[]).forEach(it=>{const x=E('div','rl');x.append(E('b','ar',it.t+' '),document.createTextNode([it.rb,it.cb,it.mb?'চিহ্ন: '+it.mb:'',it.o?'(উহ্য)':''].filter(Boolean).join(' · ')));det.append(x)})};ws.append(b)});
+   const k=E('div','key');[['nom','মারফূ‘'],['acc','মানসূব'],['gen','মাজরূর']].forEach(([c2,n])=>{const sp=E('span'),i=E('i');i.style.background=`var(--${c2})`;sp.append(i,n);k.append(sp)});
+   pn.append(E('p','hint','শব্দে চাপ দিলে মূল ধাতু ও ব্যাকরণ দেখা যাবে। উচ্চারণ আনুমানিক।'),ws,k,det)}
+  else if(t==='t'){const c=E('section','card trx');c.append(E('p','',stripNo(y.trBn)||'—'),E('p','en',(y.trEn||'').replace(/^\(\d+\)\s*/,'')));pn.append(c)}
+  else if(t==='g')irabPanel(y,pn);else hadithPanel(y,pn)};
+ T.forEach(([k,n,sub])=>{const b=E('button','',null,{role:'tab','data-t':k,'aria-selected':'false',type:'button'});b.append(document.createTextNode(n),E('small','',sub));tabs.append(b)});
+ tabs.onclick=e=>{const b=e.target.closest('button');b&&open(b.dataset.t)};
+ m.append(tabs,pn);open(ls.get('tab','w'));
+ const an=E('div','an');an.append(A('#/page/'+y.page,'btn o',[document.createTextNode('মুসহাফে দেখুন')]));m.append(an);
+ return {title:`${surahName(M,s)} · ${bd(s)}:${bd(a)}`,back:'#/page/'+y.page}}
+// ---------- সংরক্ষিত, সম্পর্কে ----------
+async function savedPg(){const M=await META();m.textContent='';const L=saved();
+ if(!L.length){m.append(E('p','em','এখনো কিছু সংরক্ষণ করেননি। আয়াত-পাতার উপরের বুকমার্ক বোতামে চাপ দিন।'));return {title:'সংরক্ষিত'}}
+ const w=E('div','list');L.forEach(k=>{const [s,a]=k.split(':').map(Number);const r=E('div','card li');r.append(E('span','no',bd(a)),(()=>{const t=E('div','t');t.append(E('b','',`সূরা ${surahName(M,s)}`),E('small','',`আয়াত ${bd(s)}:${bd(a)}`));return t})());
+  const go=A(`#/ayah/${s}/${a}`,'btn o',[document.createTextNode('খুলুন')]),rm=E('button','btn o','সরান',{type:'button'});rm.onclick=()=>{toggleSaved(k);savedPg()};r.append(go,rm);w.append(r)});m.append(w);return {title:'সংরক্ষিত'}}
+async function about(){m.textContent='';const c=E('section','card about');
+ [['শব্দার্থ','SadaqaWorks (MIT)'],["ই'রাব",'MASAQ — বিশেষজ্ঞ-যাচাই (CC BY 3.0)। শব্দের সংযোগ নিয়মে অনুমান করা।'],['অনুবাদ','QuranEnc'],['হাদিস','fawazahmed0/hadith-api (পাবলিক ডোমেইন)। আয়াত↔হাদিস লিংক আরবি মতনে আয়াতের হুবহু উদ্ধৃতি ধরে স্বয়ংক্রিয় মেলানো, হাতে যাচাই-করা নয়।'],['ইংরেজি শব্দার্থের বাংলা উচ্চারণ','CMUdict (BSD) থেকে স্বয়ংক্রিয় রূপান্তর; আনুমানিক, কিছু নাম হাতে বসানো।'],['ফন্ট','Amiri Quran, Hind Siliguri (OFL)']].forEach(([a,b])=>{const d=E('div');d.append(E('b','',a),E('p','lb',b));c.append(d)});m.append(c);return {title:'সম্পর্কে ও উৎস'}}
+// ---------- রাউটার ----------
+async function route(){nv(false);let h=location.hash||'#/';if(/^#\d+$/.test(h))h='#/page/'+h.slice(1);
+ const [,r,x,y]=h.split('/');let res;
+ try{res=r===undefined||r===''?await home():r==='surah'?await surahs():r==='juz'?await juz():r==='page'?(x?await reader(x):await pagePicker()):r==='ayah'?await ayah(x,y):r==='saved'?await savedPg():r==='about'?await about():await home()}
+ catch(e){m.textContent='কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।';console.error(e);res={title:'ডেইলি শিক্ষা'}}
+ $('ttl').textContent=res.title;document.title=res.title+' — ডেইলি শিক্ষা';const bk=$('bk');bk.hidden=!res.back;bk.onclick=()=>{location.hash=res.back};
+ const cur=r==='ayah'?'#/page':'#/'+(r||'');nav.querySelectorAll('a').forEach(a=>a.getAttribute('data-h')===(cur==='#/'?'#/':cur)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+})();

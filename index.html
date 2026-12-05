@@ -8,96 +8,137 @@
 @font-face{font-family:"Hind Siliguri";font-weight:500;font-display:swap;src:url(fonts/hind-siliguri-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:"Hind Siliguri";font-weight:600;font-display:swap;src:url(fonts/hind-siliguri-bengali-600-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
 @font-face{font-family:"Hind Siliguri";font-weight:600;font-display:swap;src:url(fonts/hind-siliguri-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
-:root{--bg:#f4f2ec;--pg:#fffdf7;--fg:#14202b;--mu:#5d6a75;--bd:#d9d4c5;--pr:#1d4e7a;--gd:#a67c1e;--nom:#2e7d4f;--acc:#b0651a;--gen:#1d4e7a;--hl:#e7eef5;--sh:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#0d151c;--pg:#121e28;--fg:#e8e6df;--mu:#93a0ab;--bd:#263544;--pr:#7fb4e6;--gd:#d9b45a;--nom:#6fcf97;--acc:#e8a35e;--gen:#7fb4e6;--hl:#183247;--sh:#16232f}}
-*{box-sizing:border-box}html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+
+:root{--bg:#f3f0e8;--pg:#fffdf7;--fg:#14202b;--mu:#5d6a75;--bd:#ddd7c6;--pr:#1d4e7a;--pr2:#163d60;--on:#fff;--gd:#a67c1e;--nom:#2e7d4f;--acc:#b0651a;--gen:#1d4e7a;--hl:#e7eef5;--sh:#fff;--sd:0 1px 2px rgba(20,32,43,.06),0 6px 18px -10px rgba(20,32,43,.18)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d151c;--pg:#121e28;--fg:#e8e6df;--mu:#93a0ab;--bd:#263544;--pr:#7fb4e6;--pr2:#a9cdf0;--on:#0d151c;--gd:#d9b45a;--nom:#6fcf97;--acc:#e8a35e;--gen:#7fb4e6;--hl:#183247;--sh:#16232f;--sd:none}}
+:root[data-theme=dark]{--bg:#0d151c;--pg:#121e28;--fg:#e8e6df;--mu:#93a0ab;--bd:#263544;--pr:#7fb4e6;--pr2:#a9cdf0;--on:#0d151c;--gd:#d9b45a;--nom:#6fcf97;--acc:#e8a35e;--gen:#7fb4e6;--hl:#183247;--sh:#16232f;--sd:none}
+[hidden]{display:none!important}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
 .ar{font-family:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif;direction:rtl}
-button,input{font:inherit;color:inherit}button{cursor:pointer}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--gd);outline-offset:2px}
-header{position:sticky;top:0;z-index:9;background:var(--pg);border-bottom:1px solid var(--bd);padding:calc(8px + env(safe-area-inset-top)) 12px 8px;display:flex;gap:8px;align-items:center}
-header b{font-size:17px;color:var(--pr);margin-right:auto;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media(max-width:420px){header{gap:5px;padding-inline:8px}header b{font-size:14.5px}header input{width:60px;padding:0 4px}.nb{min-width:34px;padding:0 6px}}
-.nb{border:1px solid var(--bd);background:var(--sh);border-radius:10px;min-width:40px;height:40px;padding:0 10px}
-header input{width:84px;height:40px;border:1px solid var(--bd);background:var(--sh);border-radius:10px;padding:0 10px;text-align:center}
-main{max-width:760px;margin:0 auto;padding:14px 12px 80px}
-.mushaf{background:var(--pg);border:1px solid var(--bd);border-radius:6px;padding:14px 10px;box-shadow:inset 0 0 0 4px var(--pg),inset 0 0 0 5px var(--gd)}
+h1,h2,h3,p{margin:0}
+.app{min-height:100vh;display:flex}
+/* সাইডবার */
+#sb{width:272px;flex:none;background:var(--pg);border-right:1px solid var(--bd);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;height:100dvh;z-index:30}
+.brand{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 18px 14px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--pr);color:var(--on);display:grid;place-items:center;font-size:24px;line-height:1;padding-bottom:6px}
+.brand b{display:block;font-size:18px;font-weight:600;line-height:1.2}.brand small{color:var(--mu);font-size:12.5px}
+#sb nav{padding:6px 10px;overflow:auto;flex:1}
+#sb nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--mu);font-weight:500;margin-bottom:2px}
+#sb nav a svg{width:20px;height:20px;flex:none}
+#sb nav a:hover{background:var(--hl)}
+#sb nav a[aria-current=page]{background:var(--hl);color:var(--pr);font-weight:600;box-shadow:inset 3px 0 0 var(--gd)}
+.sbt{padding:8px 18px 4px}.sbt button{width:100%;border:1px solid var(--bd);background:var(--sh);border-radius:12px;padding:8px 12px;text-align:left;color:var(--mu);display:flex;justify-content:space-between}
+#sb .dr-vbar{margin:8px 0 0;max-width:none;border:0;border-top:1px solid var(--bd);border-radius:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom))}
+.scrim{display:none}
+.col{flex:1;min-width:0;display:flex;flex-direction:column}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--pg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px;min-height:56px}
+header.top h1{font-size:18px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border:1px solid var(--bd);background:var(--sh);border-radius:12px;display:grid;place-items:center;flex:none}
+.ib svg{width:20px;height:20px}
+#mb{display:none}
+main{width:100%;max-width:860px;margin:0 auto;padding:16px 14px 90px;outline:0}
+/* সাধারণ কার্ড */
+.card{background:var(--pg);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sd)}
+.sec{margin:22px 2px 10px;font-size:15px;font-weight:600;color:var(--mu)}
+.em{color:var(--mu);padding:8px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--pr);color:var(--on);border-radius:12px;padding:9px 16px;font-weight:600}
+.btn.o{background:none;border:1px solid var(--bd);color:var(--fg);font-weight:500}
+/* হোম */
+.hero{padding:20px;background:linear-gradient(135deg,var(--pr),var(--pr2));color:var(--on);border:0;position:relative;overflow:hidden}
+.hero .ar{position:absolute;right:14px;top:-6px;font-size:84px;opacity:.14;line-height:1.3;pointer-events:none}
+.hero h2{font-size:14px;font-weight:500;opacity:.85}.hero .big{font-size:24px;font-weight:600;margin:2px 0 14px;line-height:1.35}
+.hero .btn{background:var(--on);color:var(--pr)}
+
+.ayd{padding:18px}.ayd .ar{font-size:clamp(24px,6vw,34px);line-height:2.1;text-align:center}.ayd .tr{margin-top:8px;color:var(--fg)}.ayd .ref{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--mu);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.grid.g4{grid-template-columns:repeat(4,1fr)}}
+.tile{padding:14px;display:flex;flex-direction:column;gap:2px;min-height:112px}
+.tile:hover{border-color:var(--gd)}.tile .ar{font-size:30px;color:var(--gd);line-height:1.6}.tile b{font-weight:600}.tile small{color:var(--mu)}
+.jump{padding:14px;display:grid;gap:10px}
+@media(min-width:560px){.jump{grid-template-columns:1fr 1fr}}
+.jump label{font-size:13px;color:var(--mu);display:block}
+.row{display:flex;gap:8px}.row input{flex:1;min-width:0;height:42px;border:1px solid var(--bd);background:var(--sh);border-radius:12px;padding:0 12px}
+.feat{padding:14px 16px;display:grid;gap:8px}.feat div{display:flex;gap:10px}.feat i{font-style:normal;color:var(--gd);font-weight:600;min-width:84px}
+/* তালিকা */
+.list{display:grid;gap:8px}
+@media(min-width:720px){.list.two{grid-template-columns:1fr 1fr}}
+.li{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.li:hover{border-color:var(--gd)}
+.no{flex:none;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--gd);color:var(--gd);border-radius:11px;font-weight:600;font-size:14px}
+.li .t{flex:1;min-width:0}.li .t b{display:block;font-weight:600;line-height:1.35}.li .t small{color:var(--mu);font-size:13px}
+.li .ar{font-size:22px;color:var(--pr);line-height:1.6}
+.sf{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:5;background:var(--bg);padding:8px 0}
+.sf input{width:100%;height:44px;border:1px solid var(--bd);background:var(--pg);border-radius:14px;padding:0 14px}
+/* পাঠ-পাতা */
+.pager{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.pager .mid{flex:1;text-align:center;line-height:1.3}.pager .mid b{display:block;font-weight:600}.pager .mid small{color:var(--mu)}
+.pager input{width:64px;height:40px;border:1px solid var(--bd);background:var(--sh);border-radius:12px;text-align:center}
+.mushaf{background:var(--pg);border:1px solid var(--bd);border-radius:8px;padding:14px 10px;box-shadow:inset 0 0 0 4px var(--pg),inset 0 0 0 5px var(--gd)}
 .ln{font-size:var(--fs,clamp(17px,5.4vw,27px));line-height:2.15;text-align:center;white-space:nowrap}.ln>span{display:inline-block}
 .ln.h{color:var(--gd);border-block:1px solid var(--bd);margin:4px 0}
-.ay{margin-top:22px;background:var(--pg);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
-.ay>h3{margin:0;padding:10px 14px;font-size:15px;font-weight:600;color:var(--pr);border-bottom:1px solid var(--bd);display:flex;gap:8px;flex-wrap:wrap}
-.ay>h3 small{font-weight:400;color:var(--mu)}
-.ws{display:flex;flex-wrap:wrap;gap:6px;direction:rtl;padding:12px}
-.w{direction:ltr;text-align:center;border:1px solid var(--bd);background:var(--sh);border-radius:10px;padding:6px 8px;min-width:68px;border-bottom:3px solid var(--bd)}
-.w .ar{display:block;font-size:26px;line-height:2.1;padding-bottom:4px}.w span{display:block;font-size:13px;line-height:1.35}.w .e{color:var(--mu);font-size:11.5px}
+.ar-row{display:block;padding:12px 14px;margin-top:10px}
+.ar-row:hover{border-color:var(--gd)}
+.ar-row .hd2{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:13px}
+.ar-row .ar{font-size:23px;line-height:2.05;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ar-row .tr{font-size:14.5px;color:var(--mu);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sp{flex:1}
+/* আয়াত-পাতা */
+.big-ar{padding:16px 14px}.big-ar .ar{font-size:clamp(26px,7vw,36px);line-height:2.15;text-align:center}
+.big-ar .num{color:var(--gd)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.opts button{border:1px solid var(--bd);background:var(--pg);border-radius:14px;padding:10px 4px;font-weight:500;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.3}
+.opts button small{font-size:11.5px;font-weight:400}
+.opts button[aria-selected=true]{background:var(--pr);border-color:var(--pr);color:var(--on)}
+@media(max-width:380px){.opts button{font-size:14px}.opts button small{display:none}}
+.pn{animation:f .18s ease-out}@keyframes f{from{opacity:.3}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.pn{animation:none}}
+.ws{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;direction:rtl}
+.w{direction:ltr;text-align:center;border:1px solid var(--bd);background:var(--pg);border-radius:14px;padding:8px 6px 9px;border-bottom:4px solid var(--bd);display:flex;flex-direction:column;gap:1px}
+.w .ar{font-size:28px;line-height:2;display:block}.w .b{font-weight:600;font-size:14px;line-height:1.35}.w .e{color:var(--mu);font-size:12.5px;line-height:1.3}
+.w .p{color:var(--pr);font-size:12.5px;line-height:1.3;margin-top:2px;padding-top:3px;border-top:1px dashed var(--bd)}
 .w.NOM{border-bottom-color:var(--nom)}.w.ACC{border-bottom-color:var(--acc)}.w.GEN{border-bottom-color:var(--gen)}
 .w[aria-pressed=true]{background:var(--hl);border-color:var(--pr)}
-.key{padding:0 14px 8px;font-size:12px;color:var(--mu);display:flex;gap:12px;flex-wrap:wrap}.key i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
-.tabs{display:flex;border-top:1px solid var(--bd)}.tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px 4px;color:var(--mu);font-weight:500}
-.tabs button[aria-selected=true]{color:var(--pr);border-bottom-color:var(--gd)}
-.pn{padding:12px 14px}.pn p{margin:0 0 10px}.pn .lb{font-size:12px;color:var(--mu)}
-.det{margin:0 12px 12px;padding:10px 12px;background:var(--hl);border-radius:10px;font-size:14px}.det .ar{font-size:19px}
-.rl{padding:7px 0;border-bottom:1px dashed var(--bd);font-size:14px}.rl:last-child{border:0}.rl b{color:var(--pr)}
-.hd{border:1px solid var(--bd);border-radius:10px;margin-bottom:10px;background:var(--sh)}
-.hd>div{padding:10px 12px}.hd .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
-.bk{font-weight:600;color:var(--pr)}.tag{font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--mu)}.tag.cu{border-color:var(--gd);color:var(--gd)}
-.gdw{color:var(--acc);border-color:var(--acc)}
+.key{padding:10px 2px 0;font-size:12.5px;color:var(--mu);display:flex;gap:12px;flex-wrap:wrap}.key i{display:inline-block;width:14px;height:4px;vertical-align:middle;margin-right:4px;border-radius:2px}
+.hint{font-size:12.5px;color:var(--mu);margin:0 2px 10px}
+.det{margin-top:12px;padding:12px 14px;background:var(--hl);border-radius:14px;font-size:14.5px}.det .ar{font-size:20px}
+.lb{font-size:12.5px;color:var(--mu)}
+.rl{padding:7px 0;border-bottom:1px dashed var(--bd);font-size:14.5px}.rl:last-child{border:0}.rl b{color:var(--pr)}
+.trx{padding:16px}.trx p+p{margin-top:10px}.trx .en{color:var(--mu);font-size:14.5px}
+.hd{border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;background:var(--pg)}
+.hd>div{padding:12px 14px}.hd .tp{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.bk{font-weight:600;color:var(--pr)}.tag{font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--mu)}.tag.cu{border-color:var(--gd);color:var(--gd)}.gdw{color:var(--acc);border-color:var(--acc)}
 .hd .tx{font-size:15px;margin-top:6px}.hd .ar.tx{font-size:21px;line-height:2}
 .lg{display:flex;gap:6px;margin-top:8px}.lg button{border:1px solid var(--bd);background:none;border-radius:8px;padding:2px 10px;font-size:13px}.lg button[aria-pressed=true]{background:var(--hl);border-color:var(--pr)}
 .note{font-size:13px;color:var(--acc);margin-top:6px}
-.em{color:var(--mu);padding:8px 0}
-footer{max-width:760px;margin:0 auto;padding:0 12px 40px;color:var(--mu);font-size:12.5px}
-@media(prefers-reduced-motion:no-preference){.pn{animation:f .18s ease-out}@keyframes f{from{opacity:.4}to{opacity:1}}}
+.an{display:flex;gap:8px;margin-top:16px}.an .btn{flex:1;justify-content:center}
+.bm[aria-pressed=true]{color:var(--gd);border-color:var(--gd)}
+footer.src{padding:0 14px 28px;max-width:860px;margin:0 auto;color:var(--mu);font-size:12.5px}
+.about{padding:16px;display:grid;gap:10px}
+/* মোবাইল */
+@media(max-width:899px){
+ #sb{position:fixed;left:0;top:0;bottom:0;transform:translateX(-102%);transition:transform .2s;box-shadow:none}
+ body.nav #sb{transform:none;box-shadow:0 0 40px rgba(0,0,0,.35)}
+ body.nav .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:25}
+ #mb{display:grid}
+ @media(prefers-reduced-motion:reduce){#sb{transition:none}}
+}
+@media(max-width:420px){main{padding-inline:10px}.hero .big{font-size:21px}}
 </style><link rel="stylesheet" href="update.css"></head><body>
-<header><b>ডেইলি শিক্ষা</b><button class="nb" id="pv" aria-label="আগের পৃষ্ঠা">‹</button><input id="pn" type="number" min="1" max="604" inputmode="numeric" aria-label="পৃষ্ঠা নম্বর"><button class="nb" id="nx" aria-label="পরের পৃষ্ঠা">›</button><input id="sa" placeholder="২:২৫৫" aria-label="সূরা:আয়াতে যান" enterkeyhint="go"></header>
-<main id="m" aria-live="polite">লোড হচ্ছে…</main>
-<div class="dr-vbar"><b id="drVer">Daily Shiksha</b><button class="dr-share" id="drShare" type="button" aria-label="শেয়ার করুন" title="Share"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="app">
+<aside id="sb" aria-label="প্রধান মেনু">
+ <div class="brand"><div class="logo ar" aria-hidden="true">ق</div><div><b>ডেইলি শিক্ষা</b><small>কুরআন · শব্দে শব্দে</small></div></div>
+ <nav id="nav" aria-label="বিভাগ"></nav>
+ <div class="sbt"><button id="th" type="button"><span>প্রদর্শন</span><b id="thv">স্বয়ংক্রিয়</b></button></div>
+ <div class="dr-vbar"><b id="drVer">Daily Shiksha</b><button class="dr-share" id="drShare" type="button" aria-label="শেয়ার করুন" title="Share"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="col">
+ <header class="top"><button class="ib" id="mb" type="button" aria-label="মেনু খুলুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="ib" id="bk" type="button" aria-label="পিছনে" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ttl">ডেইলি শিক্ষা</h1></header>
+ <main id="m" tabindex="-1" aria-live="polite">লোড হচ্ছে…</main>
+ <footer class="src">শব্দার্থ: SadaqaWorks (MIT) · ই'রাব: MASAQ (CC BY 3.0) · অনুবাদ: QuranEnc · হাদিস: fawazahmed0/hadith-api · ইংরেজি উচ্চারণ: CMUdict (BSD) থেকে আনুমানিক বাংলা রূপ।</footer>
+</div></div>
 <div class="dr-ufl" id="drUfl" hidden><button class="dr-ubtn" id="drUbtn" type="button"><span class="ph" id="drUph">Update</span><span class="pt" id="drUpt"></span></button></div>
-<footer>শব্দার্থ: SadaqaWorks (MIT) · ই'রাব: MASAQ (CC BY 3.0) · অনুবাদ: QuranEnc · হাদিস: fawazahmed0/hadith-api (পাবলিক ডোমেইন)। ফন্ট: Amiri Quran, Hind Siliguri (OFL)। হাদিস-লিংক স্বয়ংক্রিয় উদ্ধৃতি-মেলানো; হাতে-বাছাইগুলো আলাদা চিহ্নিত।</footer>
-<script>
-const $=id=>document.getElementById(id),m=$('m'),bd=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
-const E=(t,c,x,a)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(a)for(const k in a)e.setAttribute(k,a[k]);return e};
-const BK={bukhari:'সহীহ বুখারী',muslim:'সহীহ মুসলিম',abudawud:'সুনান আবু দাউদ',tirmidhi:"জামে' তিরমিযী",nasai:'সুনান নাসাঈ',ibnmajah:'সুনান ইবনু মাজাহ'};
-const GR={Sahih:'সহীহ',Hasan:'হাসান',Daif:"দ'ঈফ",'Hasan Sahih':'হাসান সহীহ','Sahih Lighairihi':'সহীহ লিগাইরিহী',Maudu:'মাওযূ'};
-let IDX=null;const HC={};const hs=s=>HC[s]||(HC[s]=fetch('data/hadith/'+String(s).padStart(3,'0')+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})));
-function hadithPanel(a,box){box.textContent='লোড হচ্ছে…';hs(a.s).then(d=>{box.textContent='';const L=d[a.a]||[];
- if(!L.length){box.append(E('p','em','এই আয়াতের সরাসরি উদ্ধৃতি আছে এমন হাদিস পাওয়া যায়নি। (হাদিস-মেলানো শুধু আরবি মতনে আয়াতের হুবহু উদ্ধৃতি ধরে।)'));return}
- L.forEach(h=>{const c=E('div','hd'),t=E('div','top');t.append(E('span','bk',(BK[h.b]||h.b)+' '+bd(h.n)));
-  t.append(E('span','tag'+(h.how==='curated'?' cu':''),h.how==='curated'?'হাতে বাছাই':'আয়াতের উদ্ধৃতি আছে'));
-  [...new Set(h.g||[])].forEach(g=>t.append(E('span','tag'+(/daif|maudu/i.test(g)?' gdw':''),GR[g]||g)));
-  const b=E('div');b.append(t);const tx=E('div','tx');let lg='bn';const set=l=>{lg=l;tx.className='tx'+(l==='ar'?' ar':'');tx.textContent=h[l]||'—';bt.forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l))};
-  const g=E('div','lg'),bt=[['bn','বাংলা'],['en','English'],['ar','আরবি']].map(([l,n])=>{const x=E('button','',n,{'data-l':l,'aria-pressed':'false'});x.onclick=()=>set(l);g.append(x);return x});
-  b.append(tx,g);if(h.note)b.append(E('div','note',h.note));c.append(b);box.append(c);set('bn')})})}
-function irabPanel(a,box){const ok=a.irab==='masaq';box.append(E('p','lb',ok?"ই'রাব: MASAQ (বিশেষজ্ঞ-যাচাই) · শব্দের সংযোগ: নিয়মে অনুমান":"এই আয়াতে ই'রাব যাচাই-না-করা"));
- if(!a.rel||!a.rel.length){box.append(E('p','em','কোনো সম্পর্ক নেই'));return}
- a.rel.forEach(r=>{const x=E('div','rl'),f=a.words.filter(w=>r.from.includes(w.i)).map(w=>w.ar).join(' '),t=a.words.filter(w=>r.to.includes(w.i)).map(w=>w.ar).join(' ');
-  x.append(E('b','',r.type+(r.conf?' ('+r.conf+')':'')+': '),E('span','ar',f+' ⟷ '+t),document.createTextNode(' — '+r.bn));box.append(x)})}
-function card(a){const c=E('section','ay');c.id='a'+a.s+'_'+a.a;
- c.append(E('h3','',`সূরা ${bd(a.s)} · আয়াত ${bd(a.a)}`));if(a.part!=='full')c.firstChild.append(E('small','','(আয়াতের '+({start:'শুরুর',mid:'মধ্যের',end:'শেষের'})[a.part]+' অংশ)'));
- const ws=E('div','ws'),det=E('div','det');det.hidden=true;
- a.words.forEach(w=>{const cs=['NOM','ACC','GEN'].find(k=>(w.tags||[]).includes(k))||'',b=E('button','w '+cs,null,{'aria-pressed':'false'});
-  b.append(E('span','ar',w.ar),E('span','',w.bn),E('span','e',w.en));
-  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';ws.querySelectorAll('.w').forEach(x=>x.setAttribute('aria-pressed','false'));det.hidden=!on;if(!on)return;b.setAttribute('aria-pressed','true');det.textContent='';
-   det.append(E('div','lb',`মূল: ${w.root||'—'} · লেমা: ${w.lem||''}`));if(w.gr)det.append(E('div','',w.gr));
-   (w.ir||[]).forEach(it=>{const x=E('div','rl');x.append(E('b','ar',it.t+' '),document.createTextNode([it.rb,it.cb,it.mb?'চিহ্ন: '+it.mb:'',it.o?'(উহ্য)':''].filter(Boolean).join(' · ')));det.append(x)})};ws.append(b)});
- const k=E('div','key');[['nom','মারফূ‘'],['acc','মানসূব'],['gen','মাজরূর']].forEach(([c2,n])=>{const s=E('span');const i=E('i');i.style.background=`var(--${c2})`;s.append(i,n);k.append(s)});
- const tabs=E('div','tabs',null,{role:'tablist'}),pn=E('div','pn',null,{role:'tabpanel'}),T={tr:'অনুবাদ',ir:'ব্যাকরণ',hd:'হাদিস'};
- const open=t=>{tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));pn.textContent='';
-  if(t==='tr'){pn.append(E('p','',a.trBn||'—'),E('p','lb',a.trEn||''))}else if(t==='ir')irabPanel(a,pn);else hadithPanel(a,pn)};
- Object.keys(T).forEach(t=>tabs.append(E('button','',T[t],{role:'tab','data-t':t,'aria-selected':'false'})));tabs.onclick=e=>e.target.dataset.t&&open(e.target.dataset.t);
- c.append(ws,k,det,tabs,pn);open('tr');return c}
-async function show(p){p=Math.max(1,Math.min(604,+p||1));$('pn').value=p;history.replaceState(0,'','#'+p);m.textContent='লোড হচ্ছে…';
- const d=await (await fetch('data/pages/'+String(p).padStart(3,'0')+'.json')).json();m.textContent='';
- const mu=E('div','mushaf');d.lines.forEach(l=>{const x=E('div','ln ar'+(l.t==='text'?'':' h'));x.append(E('span','',l.t==='basmala'?'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ':l.text));mu.append(x)});m.append(mu);
- d.ayahs.forEach(a=>m.append(card(a)));fit();window.scrollTo(0,0)}
-// পুরো পৃষ্ঠায় একই মাপের হরফ: সবচেয়ে লম্বা লাইন যাতে ধরে
-async function fit(){const mu=m.querySelector('.mushaf');if(!mu)return;await document.fonts.load('27px "Amiri Quran"','ب').catch(()=>{});await document.fonts.ready;
- mu.style.removeProperty('--fs');const L=[...mu.querySelectorAll('.ln')];if(!L.length)return;const base=parseFloat(getComputedStyle(L[0]).fontSize);
- const r=Math.min(1,...L.map(l=>l.clientWidth/l.firstChild.getBoundingClientRect().width));if(r<1)mu.style.setProperty('--fs',Math.floor(base*r*98)/100+'px')}
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
-const dig=s=>s.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
-$('pv').onclick=()=>show(+$('pn').value-1);$('nx').onclick=()=>show(+$('pn').value+1);$('pn').onchange=()=>show($('pn').value);
-$('sa').onchange=async()=>{const [s,a]=dig($('sa').value).split(/[:：]/).map(Number);if(!s||!a)return;IDX=IDX||await (await fetch('data/index.json')).json();
- const r=IDX.find(x=>(x.from[0]<s||(x.from[0]==s&&x.from[1]<=a))&&(x.to[0]>s||(x.to[0]==s&&x.to[1]>=a)));if(r){await show(r.page);const e=document.getElementById('a'+s+'_'+a);e&&e.scrollIntoView()}};
-show(+location.hash.slice(1)||1);
-</script><script src="update.js"></script></body></html>
+<script src="app.js"></script><script src="update.js"></script></body></html>
