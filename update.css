@@ -1,0 +1,19 @@
+/* ডেইলি রুকিয়ার style.css থেকে আপডেট বোতাম ও সংস্করণ-বার; রং ডেইলি শিক্ষার */
+:root{--card-bg:var(--pg);--border-light:var(--bd);--text-main:var(--fg);--accent:var(--gd)}
+.dr-vbar{position:sticky;bottom:0;margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card-bg);border-top:1px solid var(--border-light);border-radius:0 0 22px 0}
+.dr-vbar b{flex:1;min-width:0;margin-left:6px;font-size:15px;font-weight:800;color:var(--text-main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-share{flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:50%;padding:0;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.dr-ufl{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.dr-ufl[hidden]{display:none}
+.dr-ubtn{pointer-events:auto;position:relative;width:160px;height:48px;border:0;border-radius:26px;background:var(--accent);color:#06201c;font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px -6px rgba(5,46,36,.55);overflow:hidden}
+.dr-ubtn .ph,.dr-ubtn .pt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.dr-ubtn .pt{display:none;font-variant-numeric:tabular-nums}
+.dr-ubtn.busy{background:linear-gradient(90deg,var(--accent) var(--p,0%),#134a44 var(--p,0%));color:#fff}
+.dr-ubtn.busy .ph{opacity:.45;color:#fff}
+.dr-ubtn.busy .pt{display:flex;font-size:17px;text-shadow:0 0 4px rgba(0,0,0,.7)}
+.dr-ubtn .ph{font-size:22px;font-weight:800;letter-spacing:.01em}
+.dr-ubtn.busy .ph{opacity:.45}
+.dr-ubtn.busy .pt{justify-content:center;font-size:17px;font-weight:800}
+.dr-ufl{bottom:calc(82px + env(safe-area-inset-bottom))!important}
+.dr-vbar{position:static;max-width:760px;margin:0 auto 12px;border:1px solid var(--bd);border-radius:14px}
+.dr-ufl{bottom:calc(22px + env(safe-area-inset-bottom))!important}

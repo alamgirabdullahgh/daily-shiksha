@@ -7,6 +7,11 @@
 - `tools/build.py` — প্রথম ধাপের ডেটা (শব্দার্থ, অনুবাদ, পৃষ্ঠা-বিন্যাস) বানায় (উৎস ক্লোন করে `SRC=` দিন)।
 - `tools/add_masaq.py` — MASAQ-এর হাতে-যাচাই করা ই'রাব ডেটায় জোড়ে (`SRC/MASAQ.csv` ও `SRC/MASAQ.db` লাগে)। `build.py`-এর পরে চালাতে হয়।
 
+## অ্যান্ড্রয়েড অ্যাপ (APK)
+- main-এ পুশ হলে `.github/workflows/build-apk.yml` APK বানিয়ে Releases-এ `Daily-Shiksha.apk` প্রকাশ করে (সংস্করণ `1.0.<run>`, versionCode `100+run`)।
+- অ্যাপের নিজের আপডেট ডেইলি রুকিয়া থেকে নেওয়া: `native/` (UpdaterPlugin, BgUpdater, UpdateService …) ও `update.js`/`update.css`।
+- সাইনিং কী `native/ds.keystore` শুধু ডেইলি শিক্ষার। এটা বদলালে বা হারালে পুরনো অ্যাপের ওপর আপডেট বসবে না। রিপো পাবলিক, তাই কী ও পাসওয়ার্ড (workflow-তে) সবাই দেখতে পায়।
+
 ## অবস্থা
 - **হাদিস ট্যাব:** আয়াতের হুবহু উদ্ধৃতি (৬+ শব্দ) ধরে ছয় কিতাবের ১৯৭৯টি লিংক, `tools/link_hadith.py` → `data/hadith/`। উৎস [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api) (Unlicense)। বিষয়ভিত্তিক মিল নেই (৪:৫৯-এর দুটি হাতে-বাছাই বাদে)।
 - **অন্য খোলা ডেটা যাচাই (২০২৬-১২-০৫):** [UmmahLibrary](https://github.com/UmmahLibrary/ummah-library/pull/263) একই উদ্ধৃতি-পদ্ধতি (১৩৮৯ লিংক)। [Itqan](https://github.com/R3GENESI5/Itqan) শুধু শব্দমূল-ভিত্তিক, লিংক হাতে-যাচাই নয়, তাই নেওয়া হয়নি।

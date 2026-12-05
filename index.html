@@ -48,9 +48,11 @@ main{max-width:760px;margin:0 auto;padding:14px 12px 80px}
 .em{color:var(--mu);padding:8px 0}
 footer{max-width:760px;margin:0 auto;padding:0 12px 40px;color:var(--mu);font-size:12.5px}
 @media(prefers-reduced-motion:no-preference){.pn{animation:f .18s ease-out}@keyframes f{from{opacity:.4}to{opacity:1}}}
-</style></head><body>
+</style><link rel="stylesheet" href="update.css"></head><body>
 <header><b>ডেইলি শিক্ষা</b><button class="nb" id="pv" aria-label="আগের পৃষ্ঠা">‹</button><input id="pn" type="number" min="1" max="604" inputmode="numeric" aria-label="পৃষ্ঠা নম্বর"><button class="nb" id="nx" aria-label="পরের পৃষ্ঠা">›</button><input id="sa" placeholder="২:২৫৫" aria-label="সূরা:আয়াতে যান" enterkeyhint="go"></header>
 <main id="m" aria-live="polite">লোড হচ্ছে…</main>
+<div class="dr-vbar"><b id="drVer">Daily Shiksha</b><button class="dr-share" id="drShare" type="button" aria-label="শেয়ার করুন" title="Share"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="dr-ufl" id="drUfl" hidden><button class="dr-ubtn" id="drUbtn" type="button"><span class="ph" id="drUph">Update</span><span class="pt" id="drUpt"></span></button></div>
 <footer>শব্দার্থ: SadaqaWorks (MIT) · ই'রাব: MASAQ (CC BY 3.0) · অনুবাদ: QuranEnc · হাদিস: fawazahmed0/hadith-api (পাবলিক ডোমেইন)। ফন্ট: Amiri Quran, Hind Siliguri (OFL)। হাদিস-লিংক স্বয়ংক্রিয় উদ্ধৃতি-মেলানো; হাতে-বাছাইগুলো আলাদা চিহ্নিত।</footer>
 <script>
 const $=id=>document.getElementById(id),m=$('m'),bd=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -98,4 +100,4 @@ $('pv').onclick=()=>show(+$('pn').value-1);$('nx').onclick=()=>show(+$('pn').val
 $('sa').onchange=async()=>{const [s,a]=dig($('sa').value).split(/[:：]/).map(Number);if(!s||!a)return;IDX=IDX||await (await fetch('data/index.json')).json();
  const r=IDX.find(x=>(x.from[0]<s||(x.from[0]==s&&x.from[1]<=a))&&(x.to[0]>s||(x.to[0]==s&&x.to[1]>=a)));if(r){await show(r.page);const e=document.getElementById('a'+s+'_'+a);e&&e.scrollIntoView()}};
 show(+location.hash.slice(1)||1);
-</script></body></html>
+</script><script src="update.js"></script></body></html>
