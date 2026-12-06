@@ -92,16 +92,15 @@ const JAR=new Set('بِ لِ كَ فِي مِن إِلَىٰ عَلَىٰ عَن
 const strip=x=>(x||'').replace(/[\u064b-\u0652\u0670\u0671]/g,'');
 function hrfKind(t,lem){const l=strip(lem);if(t.includes('NEG'))return 'حرف نفي';if(t.includes('COND'))return 'حرف شرط';if(t.includes('INTG'))return 'حرف استفهام';if(t.includes('CONJ'))return 'حرف عطف';
  if(t.includes('SUB'))return 'حرف مصدري';if(t.includes('CERT'))return 'حرف تحقيق';if(t.includes('RET'))return 'حرف استدراك';if(t.includes('EXP'))return 'حرف استثناء';if(t.includes('RES'))return 'حرف حصر';if(t.includes('T'))return 'حرف';
- if(t.includes('P')&&JAR.has(l))return 'الحروف الجارّة';return 'حرف'}
+ if(t.includes('P')&&JAR.has(l))return 'الحروف الجار';return 'حرف'}
 // ব্যবহারকারীর ছক: ক্রিয়া / ইসম / হরফ
-function tahq(w,V){const t=w.tags||[],lem=w.lem||'',row=(a,b)=>{const d=E('div','th');d.append(E('span','ar',a),E('span','',b||''));return d};
- const box=E('div','thq');const isV=['PERF','IMPF','IMPV'].some(k=>t.includes(k))&&t.some(k=>k.startsWith('VF:'));
- const isH=!isV&&['P','CONJ','NEG','COND','INTG','SUB','CERT','RET','EXP','RES','T','LOC','VOC','PRO','AMD','EQ','INC','CIRC','PRP','ANS','AVR','EXH','FUT','IMPN','SUP','INL','REM','SUR','COM','CAUS'].some(k=>t.includes(k))&&!t.includes('PN')&&!t.includes('PRON')&&!t.includes('REL')&&!t.includes('DEM');
- box.append(row(w.ar+':',w.bn));
- if(isV){const v=V[lem]||{},x=E('div','th');x.append(E('span','ar',lem+(v.im&&v.f===1?' - '+v.im:'')+':'),E('span','',v.k?'('+v.k+')':''));box.append(x);
-  if(v.b)box.append(E('div','th',v.f===1?'(باب: '+v.b+')':'(বাব: '+v.b+')'))}
- else if(isH)box.append(row(lem+':',w.bn+'  ('+hrfKind(t,lem)+')'));
- else box.append(row(lem+':',w.bn+(t.includes('PN')?'  (اسم علم)':t.includes('PRON')?'  (ضمير)':t.includes('REL')?'  (اسم موصول)':t.includes('DEM')?'  (اسم إشارة)':t.includes('ADJ')?'  (صفة)':'')));
+function tahq(w,V){const t=w.tags||[],lem=strip(w.lem),box=E('div','thq'),line=(a,b)=>{const d=E('div','th');d.append(E('span','ar',a),E('span','',b||''));box.append(d);return d};
+ const isV=['PERF','IMPF','IMPV'].some(k=>t.includes(k))&&t.some(k=>k.startsWith('VF:'));
+ const isH=!isV&&['P','CONJ','NEG','COND','INTG','SUB','CERT','RET','EXP','RES','T','LOC','VOC','PRO','AMD','EQ','INC','CIRC','PRP','ANS','AVR','EXH','FUT','IMPN','SUP','INL','REM','SUR','COM','CAUS'].some(k=>t.includes(k))&&!['PN','PRON','REL','DEM'].some(k=>t.includes(k));
+ if(isV){line(strip(w.ar)+':',w.bn);const v=V[w.lem]||{},d=E('div','th');
+  d.append(E('span','ar',lem+(v.k?' ('+v.k+')':'')+(v.im?' '+lem+'-'+strip(v.im):'')+(v.b?' (باب: '+v.b+')':'')));box.append(d)}
+ else if(isH)line(lem+':',w.bn).append(E('span','ar','('+hrfKind(t,w.lem)+')'));
+ else line(lem+':',w.bn);
  return box}
 function closeTip(){document.querySelectorAll('.pb .tip').forEach(e=>e.remove());document.querySelectorAll('.pl .on').forEach(e=>e.classList.remove('on'))}
 // শব্দের তাহকিক: যেখানে চাপা হয়েছে ঠিক সেখানেই ছোট উইন্ডো (শুধু ওই শব্দের বিশ্লেষণ)

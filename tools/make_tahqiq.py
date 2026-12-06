@@ -22,20 +22,20 @@ for f in sorted(glob.glob('data/pages/*.json')):
                 cs=clusters(w['ar'].replace('\u0671','\u0627'))
                 if len(cs)>=4 and cs[0][0] in 'يتنأ': CAND[w['lem']][vow(cs[2])]+=1
 # ফর্ম-ভিত্তিক বাবের নাম (ওযনসহ)
-BAB={'2':'তাফ্‌ঈল (فَعَّلَ-يُفَعِّلُ)','3':'মুফা‘আলা (فَاعَلَ-يُفَاعِلُ)','4':'ইফ‘আল (أَفْعَلَ-يُفْعِلُ)','5':'তাফা‘‘উল (تَفَعَّلَ-يَتَفَعَّلُ)','6':'তাফা‘উল (تَفَاعَلَ-يَتَفَاعَلُ)','7':'ইনফি‘আল (اِنْفَعَلَ-يَنْفَعِلُ)','8':'ইফতি‘আল (اِفْتَعَلَ-يَفْتَعِلُ)','9':'ইফ‘ইলাল (اِفْعَلَّ-يَفْعَلُّ)','10':'ইস্তিফ‘আল (اِسْتَفْعَلَ-يَسْتَفْعِلُ)'}
-F1={('\u064e','\u064f'):'نَصَرَ-يَنْصُرُ',('\u064e','\u0650'):'ضَرَبَ-يَضْرِبُ',('\u064e','\u064e'):'فَتَحَ-يَفْتَحُ',('\u0650','\u064e'):'سَمِعَ-يَسْمَعُ',('\u064f','\u064f'):'كَرُمَ-يَكْرُمُ',('\u0650','\u0650'):'حَسِبَ-يَحْسِبُ'}
+BAB={'2':'تفعيل','3':'مفاعلة','4':'إفعال','5':'تفعّل','6':'تفاعل','7':'انفعال','8':'افتعال','9':'افعلال','10':'استفعال'}
+F1={('\u064e','\u064f'):'نصر-ينصر',('\u064e','\u0650'):'ضرب-يضرب',('\u064e','\u064e'):'فتح-يفتح',('\u0650','\u064e'):'سمع-يسمع',('\u064f','\u064f'):'كرم-يكرم',('\u0650','\u0650'):'حسب-يحسب'}
 def kind(r):
     r=re.sub('[^\u0621-\u064a]','',r)
-    if len(r)!=3: return 'রুবা‘ঈ' if len(r)==4 else ''
+    if len(r)!=3: return 'ر' if len(r)==4 else ''
     w='وي';h='ءأإؤئ'
-    if any(c in h for c in r):return 'মাহমূয'
-    if r[0] in w and r[2] in w:return 'লাফীফ'
-    if r[0] in w:return 'মিছাল'
-    if r[1] in w and r[2] in w:return 'লাফীফ'
-    if r[1] in w:return 'আজওয়াফ'
-    if r[2] in w:return 'নাকিস'
-    if r[1]==r[2]:return 'মুদ‘আফ'
-    return 'সালিম'
+    if any(c in h for c in r):return 'م'
+    if r[0] in w and r[2] in w:return 'ل'
+    if r[0] in w:return 'مث'
+    if r[1] in w and r[2] in w:return 'ل'
+    if r[1] in w:return 'أج'
+    if r[2] in w:return 'ن'
+    if r[1]==r[2]:return 'مض'
+    return 'س'
 out={}
 for lem,(root,vf) in ROOT.items():
     d={'k':kind(root),'f':int(vf)}
@@ -43,7 +43,7 @@ for lem,(root,vf) in ROOT.items():
         pc=clusters(lem);iv=CAND[lem].most_common(1)[0][0] if CAND[lem] else ''
         if len(pc)==3 and iv and (vow(pc[1]),iv) in F1:
             d['b']=F1[(vow(pc[1]),iv)]
-            if d['k']=='সালিম':d['im']='يَ'+pc[0][0]+'\u0652'+pc[1][0]+iv+pc[2][0]+'\u064f'
+            if d['k']=='س':d['im']='يَ'+pc[0][0]+'\u0652'+pc[1][0]+iv+pc[2][0]+'\u064f'
     else: d['b']=BAB.get(vf,'')
     out[lem]=d
 json.dump(out,open('data/verbs.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
