@@ -38,12 +38,12 @@ def kind(r):
     return 'س'
 out={}
 for lem,(root,vf) in ROOT.items():
-    d={'k':kind(root),'f':int(vf)}
+    d={'f':int(vf)}
     if vf=='1':
         pc=clusters(lem);iv=CAND[lem].most_common(1)[0][0] if CAND[lem] else ''
         if len(pc)==3 and iv and (vow(pc[1]),iv) in F1:
-            d['b']=F1[(vow(pc[1]),iv)]
-            if d['k']=='س':d['im']='يَ'+pc[0][0]+'\u0652'+pc[1][0]+iv+pc[2][0]+'\u064f'
+            d['b']=F1[(vow(pc[1]),iv)];d['k']=d['b'][0]   # বাবের সংক্ষিপ্ত অক্ষর: س ض ن ف ك ح
+            if kind(root)=='س':d['im']='يَ'+pc[0][0]+'\u0652'+pc[1][0]+iv+pc[2][0]+'\u064f'
     else: d['b']=BAB.get(vf,'')
     out[lem]=d
 json.dump(out,open('data/verbs.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
