@@ -94,14 +94,15 @@ function hrfKind(t,lem){const l=strip(lem);if(t.includes('NEG'))return 'حرف �
  if(t.includes('SUB'))return 'حرف مصدري';if(t.includes('CERT'))return 'حرف تحقيق';if(t.includes('RET'))return 'حرف استدراك';if(t.includes('EXP'))return 'حرف استثناء';if(t.includes('RES'))return 'حرف حصر';if(t.includes('T'))return 'حرف';
  if(t.includes('P')&&JAR.has(l))return 'الحروف الجار';return 'حرف'}
 // ব্যবহারকারীর ছক: ক্রিয়া / ইসম / হরফ
-function tahq(w,V){const t=w.tags||[],lem=strip(w.lem),box=E('div','thq'),line=(a,b)=>{const d=E('div','th');d.append(E('span','ar',a),E('span','',b||''));box.append(d);return d};
+function tahq(w,V){const t=w.tags||[],lem=strip(w.lem),box=E('div','thq'),p=E('p','th1'),ar=x=>{const s=E('bdi','ar',x);return s},tx=x=>document.createTextNode(x);
  const isV=['PERF','IMPF','IMPV'].some(k=>t.includes(k))&&t.some(k=>k.startsWith('VF:'));
  const isH=!isV&&['P','CONJ','NEG','COND','INTG','SUB','CERT','RET','EXP','RES','T','LOC','VOC','PRO','AMD','EQ','INC','CIRC','PRP','ANS','AVR','EXH','FUT','IMPN','SUP','INL','REM','SUR','COM','CAUS'].some(k=>t.includes(k))&&!['PN','PRON','REL','DEM'].some(k=>t.includes(k));
- if(isV){line(strip(w.ar)+':',w.bn);const v=V[w.lem]||{},d=E('div','th');
-  d.append(E('span','ar',lem+(v.k?' ('+v.k+')':'')+(v.im?' '+lem+'-'+strip(v.im):'')+(v.b?' (باب: '+v.b+')':'')));box.append(d)}
- else if(isH)line(lem+':',w.bn).append(E('span','ar','('+hrfKind(t,w.lem)+')'));
- else line(lem+':',w.bn);
- return box}
+ // এক লাইনে ধারাবাহিক: শব্দ: অর্থ. লেমা: (বাব-অক্ষর) মাযি-মুযারি' (باب: ওযন)
+ if(isV){const v=V[w.lem]||{};p.append(ar(strip(w.ar)),tx(': '+(w.bn||'')+'. '),ar(lem),tx(': '));
+  if(v.k)p.append(ar('('+v.k+')'),tx(' '));if(v.im)p.append(ar(lem+'-'+strip(v.im)),tx(' '));if(v.b)p.append(ar('(باب: '+v.b+')'))}
+ else if(isH)p.append(ar(lem),tx(': '+(w.bn||'')+' '),ar('('+hrfKind(t,w.lem)+')'));
+ else p.append(ar(lem),tx(': '+(w.bn||'')));
+ box.append(p);return box}
 function closeTip(){document.querySelectorAll('.pb .tip').forEach(e=>e.remove());document.querySelectorAll('.pl .on').forEach(e=>e.classList.remove('on'))}
 // শব্দের তাহকিক: যেখানে চাপা হয়েছে ঠিক সেখানেই ছোট উইন্ডো (শুধু ওই শব্দের বিশ্লেষণ)
 function tip(pb,el,F,i,P,V){const same=pb.querySelector('.tip')&&pb.querySelector('.tip').dataset.i==i;closeTip();if(same)return;
