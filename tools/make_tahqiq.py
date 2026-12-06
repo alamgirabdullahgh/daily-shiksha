@@ -84,6 +84,13 @@ for lem,(root,vf) in ROOT.items():
             d['b']=BN[b];d['k']=BL[b];im=impf(lem,root,b)
             if im:d['im']=im
             else:d.pop('im',None)
+    if vf!='1' and d.get('b'):
+        d['k']=d['b']                       # ২য়–১০ম বাবে ব্র্যাকেটে বাবের নামই (إفعال, تفعيل …)
+        r=st(root);P=st(lem)
+        if len(r)==3 and not any(c in 'وي' for c in r) and r[1]!=r[2]:
+            pat={'2':r,'3':r[0]+'ا'+r[1:],'4':'أ'+r,'5':'ت'+r,'6':'ت'+r[0]+'ا'+r[1:],'7':'ان'+r,'8':'ا'+r[0]+'ت'+r[1:],'10':'است'+r}.get(vf)
+            if pat and P.replace('ا','ا')==pat:
+                d['im']='ي'+(P if vf in('2','3','5','6') else P[1:] if vf in('4',) else P[1:])
     out[lem]=d
 json.dump(out,open('data/verbs.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 n=len(out);print(n,'lemmas; with imperfect',sum('im' in v for v in out.values()),'; with bab',sum(bool(v.get('b')) for v in out.values()))
