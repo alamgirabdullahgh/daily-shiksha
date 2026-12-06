@@ -29,3 +29,7 @@
 - পৃষ্ঠা-বিন্যাস: [zonetecde/mushaf-layout](https://github.com/zonetecde/mushaf-layout) (QPC1, মাদানি ১৫ লাইন)
 - অনুবাদ (আধুনিক): Saheeh International (ইংরেজি) ও ড. আবু বকর মুহাম্মাদ যাকারিয়া (বাংলা), [QuranEnc.com](https://quranenc.com) থেকে [risan/quran-json](https://github.com/risan/quran-json) হয়ে। QuranEnc-এর শর্ত: লেখা অপরিবর্তিত, উৎস ও সংস্করণ উল্লেখ। এই খসড়ায় পাদটীকা (footnotes) বাদ আছে।
 - ই'রাব: **MASAQ** — Sawalha, Al-Shargi, Yagi, AlShdaifat, Hammo et al., University of Jordan, *Data in Brief* 2025, [Mendeley Data DOI 10.17632/9yvrzxktmr](https://data.mendeley.com/datasets/9yvrzxktmr), লাইসেন্স **CC BY 3.0** (উৎস উল্লেখ বাধ্যতামূলক)। কপি: [umarcodes/masaq-quran-morphology-csv](https://github.com/umarcodes/masaq-quran-morphology-csv), ট্যাগের আরবি বর্ণনা: [app-furqan/dependency_graphs_masaq](https://github.com/app-furqan/dependency_graphs_masaq) (MIT)।
+
+
+## তাহকিকের ক্রিয়া-বাব ডেটা
+`sources/triverbtable.py` — Arramooz Alwaseet (GPL, https://github.com/linuxscout/arramooz) এর TriVerbTable: ত্রিবর্ণী ক্রিয়ার ধাতু→মাযি→বাব (১–৬)। `tools/make_tahqiq.py` কুরআনের লেমার সাথে মিলিয়ে `data/verbs.json` বানায়। মুযারি' রূপ নিয়ম থেকে গঠিত (শুধু সালিম/আজওয়াফ/নাকিস/মিছাল); যেখানে নিশ্চিত নয় সেখানে খালি।
