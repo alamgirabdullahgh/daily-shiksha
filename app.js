@@ -98,10 +98,10 @@ function tahq(w,V){const t=w.tags||[],lem=strip(w.lem),box=E('div','thq'),p=E('p
  const isV=['PERF','IMPF','IMPV'].some(k=>t.includes(k))&&t.some(k=>k.startsWith('VF:'));
  const isH=!isV&&['P','CONJ','NEG','COND','INTG','SUB','CERT','RET','EXP','RES','T','LOC','VOC','PRO','AMD','EQ','INC','CIRC','PRP','ANS','AVR','EXH','FUT','IMPN','SUP','INL','REM','SUR','COM','CAUS'].some(k=>t.includes(k))&&!['PN','PRON','REL','DEM'].some(k=>t.includes(k));
  // এক লাইনে ধারাবাহিক: শব্দ: অর্থ. লেমা: (বাব-অক্ষর) মাযি-মুযারি' (باب: ওযন)
- if(isV){const v=V[w.lem]||{};p.append(ar(strip(w.ar)),tx(': '+(w.bn||'')+'. '),ar(lem),tx(': '));
-  if(v.k)p.append(ar('('+v.k+')'),tx(' '));if(v.im)p.append(ar(lem+'-'+strip(v.im)),tx(' '));if(v.b)p.append(ar('(باب: '+v.b+')'))}
- else if(isH)p.append(ar(lem),tx(': '+(w.bn||'')+' '),ar('('+hrfKind(t,w.lem)+')'));
- else p.append(ar(lem),tx(': '+(w.bn||'')));
+ if(isV){const v=V[w.lem]||{},pv=v.pv||'',past=pv?pv.split('-')[0]:w.lem;p.append(ar(w.ar),tx(': '+(w.bn||'')+'. '),ar(past),tx(': '));
+  if(v.k)p.append(ar('('+v.k+')'),tx(' '));if(pv)p.append(ar(pv),tx(' '));if(v.b)p.append(ar('(باب: '+v.b+')'))}
+ else if(isH)p.append(ar(w.lem),tx(': '+(w.bn||'')+' '),ar('('+hrfKind(t,w.lem)+')'));
+ else p.append(ar(w.lem),tx(': '+(w.bn||'')));
  box.append(p);return box}
 function closeTip(){document.querySelectorAll('.pb .tip').forEach(e=>e.remove());document.querySelectorAll('.pl .on').forEach(e=>e.classList.remove('on'))}
 // শব্দের তাহকিক: যেখানে চাপা হয়েছে ঠিক সেখানেই ছোট উইন্ডো (শুধু ওই শব্দের বিশ্লেষণ)
