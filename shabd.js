@@ -10,8 +10,8 @@ const key=(l,r)=>r||l;
 const link=k=>'#/shabd/r/'+encodeURIComponent(k);
 function table(){const t=E('table','sq');const h=t.createTHead().insertRow();['অনুবাদ','আরবি','অর্থ','মৌলিক শব্দ'].forEach(x=>h.append(E('th','',x,{scope:'col'})));return t}
 function transCell(s,a,text){const d=E('td','tr');const i=E('div');i.append(E('a','ref',bd(s)+':'+bd(a),{href:`#/ayah/${s}/${a}`}),E('p','',text));d.append(i);return d}
-function wordCells(row,[ar,bn,l,r]){row.append(E('td','ar',ar),E('td','',bn||'—'));
- const c=E('td'),a=E('a','rt',null,{href:link(key(l||ar,r))});a.append(E('span','ar',l||ar));if(r)a.append(E('small','ar',[...r].join(' ')));c.append(a);row.append(c)}
+function wordCells(row,[ar,bn,l,r,x]){row.append(E('td','ar',ar),E('td','',bn||'—'));
+ const c=E('td'),a=E('a','rt',null,{href:link(key(l||ar,r))});a.append(E('span','ar',l||ar));if(x)a.append(E('span','ar fx',x));if(r)a.append(E('small','ar',[...r].join(' ')));c.append(a);row.append(c)}
 async function home(m,M){const w=E('div'),sf=E('div','sf'),q=E('input','',null,{type:'search',placeholder:'যেকোনো শব্দ খুঁজুন: আরবি, ধাতু বা বাংলা অর্থ','aria-label':'শব্দ খুঁজুন'});sf.append(q);
  const out=E('div','list two');w.append(sf,out);m.textContent='';m.append(w);
  const surahs=()=>{out.textContent='';M.surahs.forEach(s=>{const a=E('a','card li',null,{href:'#/shabd/'+s.n}),t=E('div','t');t.append(E('b','',s.bn),E('small','',bd(s.ay)+' আয়াত'));a.append(E('span','no',bd(s.n)),t,E('span','ar',s.ar.replace('سورة ','')));out.append(a)})};
