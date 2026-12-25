@@ -154,16 +154,18 @@ footer.src{padding:0 14px 28px;max-width:860px;margin:0 auto;color:var(--mu);fon
 }
 @media(max-width:420px){main{padding-inline:10px}.hero .big{font-size:21px}}
 /* মৌলিক শব্দার্থের সারণি */
-.sq{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--pg);-webkit-user-select:text;user-select:text}
-.sq caption{font-weight:600;font-size:16px;padding:0 0 6px}
-.sq td{border:1px dotted var(--mu);padding:2px 4px;vertical-align:top;overflow-wrap:anywhere;font-size:12.5px;line-height:1.45}
-.sq td.ar,.sq td.rt{text-align:right;direction:rtl;font-family:"Amiri Quran","Amiri",serif;font-size:16px;line-height:1.85}
+.shw{overflow-x:auto;margin:0 -10px 10px}
+.sheet{width:660px;margin:0 auto;background:#fff;color:#111;padding:22px 17px 14px;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.sq{width:625px;table-layout:fixed;border-collapse:collapse;-webkit-user-select:text;user-select:text}
+.sq caption{font-weight:600;font-size:20px;padding:0 0 10px}
+.sq td{border:1px dotted #888;padding:2px 6px;vertical-align:top;font-size:14px;line-height:21px}
+.sq td.ar,.sq td.rt{text-align:right;direction:rtl;font-family:"Amiri Quran","Amiri",serif;font-size:17px;line-height:27px}
 .sq td.mn{text-align:right}.sq .ref{white-space:nowrap}
-.sq tr.bw td,.sq td.bw{background:color-mix(in srgb,#c2606a 20%,var(--pg))}
-.sq .all{font-family:system-ui;color:var(--pr);font-size:13px;padding:0 3px}
-.sq td.rt small{display:block;color:var(--mu);font-size:13px;line-height:1.9;padding-bottom:3px}
+.sq tr.bw td,.sq td.bw{background:#f2dcdb}
+.sq .all{color:#666;font-size:11px;white-space:nowrap;padding-inline-start:4px}
 .sq tbody{scroll-margin-top:70px}
-.sq+.an,.sq~.an{margin-top:10px}
+.pno{text-align:center;font-size:14px;padding-top:14px}
+.zm{margin:0 0 8px;padding:4px 12px;font-size:13px}
 #sqt{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:6px 16px;border-radius:99px;font-size:14px;z-index:50;white-space:nowrap}
 .sqh{padding:12px;text-align:center;margin-bottom:12px}.sqh .ar{font-size:32px;line-height:2;color:var(--gd);margin-bottom:8px}
 .sf input[type=search]:focus-visible{outline:0;border-color:var(--pr)}

@@ -11,11 +11,16 @@ const link=k=>'#/shabd/r/'+encodeURIComponent(k);
 function toast(x){let e=document.getElementById('sqt');if(!e){e=E('div','',null,{id:'sqt',role:'status'});document.body.append(e)}e.textContent=x;e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,1500)}
 async function copy(x){try{await navigator.clipboard.writeText(x)}catch(_){const a=E('textarea');a.value=x;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return toast('কপি হলো না')}toast('কপি হয়েছে')}
 // বইয়ের মতো সারণি: যেকোনো ঘর ছুঁলে সেই ঘরের লেখা কপি হয়
-function table(){const t=E('table','sq'),g=E('colgroup');[31,26,18,25].forEach(w=>{const c=E('col');c.style.width=w+'%';g.append(c)});t.append(g);
+function table(){const t=E('table','sq'),g=E('colgroup');[200,115,120,190].forEach(w=>{const c=E('col');c.style.width=w+'px';g.append(c)});t.append(g);
  t.onclick=e=>{const d=e.target.closest('td');if(!d||e.target.closest('a')||String(getSelection()))return;copy((d.querySelector('[data-c]')||d).textContent.trim())};return t}
 function transCell(s,a,text){const d=E('td','tr'),p=E('p'),x=E('span','',text,{'data-c':''});p.append(x,' ',E('a','ref',`(${bd(s)}-${bd(a)})`,{href:`#/ayah/${s}/${a}`}));d.append(p);return d}
 function wordCells(row,[ar,bn,l,r,x,bw]){if(bw)row.className='bw';row.append(E('td','ar',ar),E('td','mn',bn||'—'));
- const c=E('td','rt');c.append(E('span','',x?l+' '+x:l||ar,{'data-c':''}),' ',E('a','all','⋯',{href:link(key(l||ar,r)),'aria-label':'কুরআনে আর কোথায় আছে'}));if(r)c.append(E('small','',[...r].join(' ')));row.append(c)}
+ const c=E('td','rt');c.append(E('span','',x?l+' '+x:l||ar,{'data-c':''}),' ',E('a','all',r?[...r].join(' '):'⋯',{href:link(key(l||ar,r)),'aria-label':'কুরআনে আর কোথায় আছে'}));row.append(c)}
+let big=false;
+function fit(){document.querySelectorAll('.sheet').forEach(s=>{const w=s.parentElement.clientWidth;s.style.zoom=big?1:Math.min(1.2,w/660)})}
+addEventListener('resize',fit);
+function sheet(t,no){const w=E('div','shw'),s=E('div','sheet');s.append(t);if(no)s.append(E('div','pno',bd(no)));w.append(s);return w}
+function zoomBtn(){const b=E('button','btn o zm',big?'পুরো পাতা':'বড় লেখা',{type:'button'});b.onclick=()=>{big=!big;b.textContent=big?'পুরো পাতা':'বড় লেখা';fit()};return b}
 async function home(m,M){const w=E('div'),sf=E('div','sf'),q=E('input','',null,{type:'search',placeholder:'যেকোনো শব্দ খুঁজুন: আরবি, ধাতু বা বাংলা অর্থ','aria-label':'শব্দ খুঁজুন'});sf.append(q);
  const out=E('div','list two');w.append(sf,out);m.textContent='';m.append(w);
  const surahs=()=>{out.textContent='';M.surahs.forEach(s=>{const a=E('a','card li',null,{href:'#/shabd/'+s.n}),t=E('div','t');t.append(E('b','',s.bn),E('small','',bd(s.ay)+' আয়াত'));a.append(E('span','no',bd(s.n)),t,E('span','ar',s.ar.replace('سورة ','')));out.append(a)})};
@@ -38,10 +43,12 @@ async function surah(m,M,s,a){const S=M.surahs[s-1],D=await SU(s);
   const mid=E('div','mid');mid.append(E('b','',`সূরা ${S.bn}`),E('small','',`আয়াত ${bd(p[0][0])}–${bd(p[p.length-1][0])} / ${bd(S.ay)}`));
   const go=E('input','',null,{inputmode:'numeric',placeholder:'আয়াত','aria-label':'আয়াত নম্বরে যান'});
   go.onchange=()=>{const n=+dig(go.value),k=P.findIndex(y=>y.some(x=>x[0]==n));if(k<0)return;i=k;draw();document.getElementById('sq'+n).scrollIntoView()};
-  bar.append(btn(-1,'আগের'),mid,go,btn(1,'পরের'));const t=table();if(i===0)t.createCaption().textContent=`${bd(s)}। সূরা ${S.bn}`;
-  p.forEach(([an,tr,ws,ph])=>{const b=t.createTBody();b.id='sq'+an;let next=0,left=ph?[...ph]:[[ws.length,tr]];ws.forEach((w,n)=>{const row=b.insertRow();if(n===next){const [c,text]=left.shift(),d=transCell(s,an,text);d.rowSpan=c;next+=c;if(ws.slice(n,n+c).some(z=>z[5]))d.classList.add('bw');row.append(d)}wordCells(row,w)})});
-  const note=E('p','em','যেকোনো ঘর ছুঁলে কপি হবে। গোলাপি: বই থেকে। সাদা: অ্যাপের আগের তথ্য।');
-  const end=E('div','an');end.append(btn(-1,'আগের অংশ'),btn(1,'পরের অংশ'));m.append(bar,note,t,end)};
+  bar.append(btn(-1,'আগের'),mid,go,btn(1,'পরের'));// প্রতি পাতায় প্রায় ২২টি শব্দ, আয়াত ভাঙে না
+  const sheets=[[]];let n0=0;p.forEach(x=>{if(n0&&n0+x[2].length>22){sheets.push([]);n0=0}sheets[sheets.length-1].push(x);n0+=x[2].length});
+  m.append(bar);sheets.forEach((sh,k)=>{const t=table();if(i===0&&k===0)t.createCaption().textContent=`${bd(s)}। সূরা ${S.bn}`;
+  sh.forEach(([an,tr,ws,ph])=>{const b=t.createTBody();b.id='sq'+an;let next=0,left=ph?[...ph]:[[ws.length,tr]];ws.forEach((w,n)=>{const row=b.insertRow();if(n===next){const [c,text]=left.shift(),d=transCell(s,an,text);d.rowSpan=c;next+=c;if(ws.slice(n,n+c).some(z=>z[5]))d.classList.add('bw');row.append(d)}wordCells(row,w)})});
+  m.append(sheet(t,k+1))});
+  const end=E('div','an');end.append(btn(-1,'আগের অংশ'),zoomBtn(),btn(1,'পরের অংশ'));m.append(end);fit()};
  draw();if(a)setTimeout(()=>document.getElementById('sq'+a)?.scrollIntoView());
  return {title:`${S.bn} · শব্দার্থ`,back:'#/shabd'}}
 async function occur(m,M,k){const L=await LM(),hit=L.filter(x=>key(x[0],x[1])===k);
@@ -52,6 +59,6 @@ async function occur(m,M,k){const L=await LM(),hit=L.filter(x=>key(x[0],x[1])===
  const add=async()=>{more.disabled=true;for(const r of refs.slice(at,at+=30)){const s=Math.floor(r/1e6),a=Math.floor(r/1e3)%1e3,x=(await SU(s)).find(y=>y[0]===a),row=b.insertRow();
    const d=transCell(s,a,x[1]);d.querySelector('.ref').textContent=`(${M.surahs[s-1].bn} ${bd(s)}-${bd(a)})`;if(x[2][r%1000][5])d.classList.add('bw');row.append(d);wordCells(row,x[2][r%1000])}
   more.disabled=false;more.hidden=at>=refs.length};
- more.onclick=add;const f=E('div','an');f.append(more);m.append(h,t,f);await add();return {title:'মৌলিক শব্দ',back:'#/shabd'}}
+ more.onclick=add;const f=E('div','an');f.append(more);m.append(h,zoomBtn(),sheet(t),f);await add();fit();return {title:'মৌলিক শব্দ',back:'#/shabd'}}
 window.SHABD=(m,M,x,y)=>x==='r'?occur(m,M,decodeURIComponent(y||'')):+x>=1&&+x<=114?surah(m,M,+x,+y||0):home(m,M);
 })();
