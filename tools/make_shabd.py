@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+# data/pages → data/shabd/ (সূরাভিত্তিক শব্দ-সারণি ও লেমা-সূচি)
+import json,glob,re,os,collections
+ay=collections.defaultdict(lambda:{'t':'','w':{}})
+for f in sorted(glob.glob('data/pages/*.json')):
+    for a in json.load(open(f))['ayahs']:
+        x=ay[a['s'],a['a']]
+        x['t']=x['t'] or re.sub(r'^[০-৯\d]+\s*[.।]\s*','',' '.join(re.sub(r'\[[০-৯\d]+\]','',a.get('trBn') or '').split()))
+        for w in a['words']: x['w'][w['i']]=[w['ar'],w.get('bn') or '',w.get('lem') or '',w.get('root') or '']
+os.makedirs('data/shabd',exist_ok=True)
+dump=lambda p,o:json.dump(o,open(p,'w'),ensure_ascii=False,separators=(',',':'))
+lem={}
+su=collections.defaultdict(list)
+for (s,a),x in sorted(ay.items()):
+    ws=[x['w'][i] for i in sorted(x['w'])]
+    su[s].append([a,x['t'],ws])
+    for n,(ar,bn,l,r) in enumerate(ws):
+        e=lem.setdefault((l or ar,r),[{},{},[]])
+        e[0][bn]=e[0].get(bn,0)+1; e[1][ar]=1; e[2].append(s*1000000+a*1000+n)
+for s,v in su.items(): dump('data/shabd/%03d.json'%s,v)
+dump('data/shabd/lemmas.json',[[l,r,sorted(m,key=m.get,reverse=True),list(f),p] for (l,r),(m,f,p) in lem.items()])
+print(len(su),len(ay),sum(len(e[2]) for e in lem.values()),len(lem))

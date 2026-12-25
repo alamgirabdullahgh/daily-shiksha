@@ -153,6 +153,19 @@ footer.src{padding:0 14px 28px;max-width:860px;margin:0 auto;color:var(--mu);fon
  @media(prefers-reduced-motion:reduce){#sb{transition:none}}
 }
 @media(max-width:420px){main{padding-inline:10px}.hero .big{font-size:21px}}
+/* মৌলিক শব্দার্থের সারণি */
+.sq{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--pg);border-top:1px solid var(--bd);border-left:1px solid var(--bd)}
+.sq th,.sq td{border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:6px;overflow-wrap:anywhere;text-align:center;vertical-align:middle}
+.sq th{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:4;background:var(--pr);color:var(--on);font-size:13.5px;font-weight:600}
+.sq th:first-child{width:34%}.sq th:nth-child(2),.sq th:nth-child(4){width:23%}
+.sq tbody{scroll-margin-top:100px}.sq tbody tr:last-child td,.sq tbody td.tr{border-bottom:2px solid var(--gd)}
+.sq td{font-size:14.5px;line-height:1.5}.sq td.ar{font-size:23px;line-height:2}
+.sq td.tr{text-align:left;vertical-align:top;font-size:14px}.sq td.tr div{position:sticky;top:calc(96px + env(safe-area-inset-top))}
+.sq .ref{display:inline-block;color:var(--gd);font-weight:600;padding-bottom:2px}
+.rt{display:block;color:var(--pr)}.rt span{display:block;font-size:20px;line-height:1.9}.rt small{display:block;color:var(--mu);font-size:15px}
+.sqh{padding:12px;text-align:center;margin-bottom:12px}.sqh .ar{font-size:32px;color:var(--gd)}
+.sf input[type=search]:focus-visible{outline:0;border-color:var(--pr)}
+.pager .btn:disabled{opacity:.4}.pager input::placeholder{font-size:12px}
 </style><link rel="stylesheet" href="update.css"></head><body>
 <div class="app">
 <aside id="sb" aria-label="প্রধান মেনু">
@@ -169,4 +182,4 @@ footer.src{padding:0 14px 28px;max-width:860px;margin:0 auto;color:var(--mu);fon
 </div></div>
 <div id="sh" hidden></div>
 <div class="dr-ufl" id="drUfl" hidden><button class="dr-ubtn" id="drUbtn" type="button"><span class="ph" id="drUph">Update</span><span class="pt" id="drUpt"></span></button></div>
-<script src="app.js"></script><script src="update.js"></script></body></html>
+<script src="shabd.js"></script><script src="app.js"></script><script src="update.js"></script></body></html>

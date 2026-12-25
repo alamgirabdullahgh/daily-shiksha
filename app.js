@@ -21,6 +21,7 @@ const NAV=[['#/','হোম',ic('<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v
  ['#/surah','সূরা',ic('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>')],
  ['#/juz','পারা',ic('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>')],
  ['#/page','মুসহাফ (পৃষ্ঠা)',ic('<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>')],
+ ['#/shabd','মৌলিক শব্দার্থের কুরআন',ic('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/>')],
  ['#/saved','সংরক্ষিত',ic('<path d="M6 3h12v18l-6-4-6 4z"/>')],
  ['#/about','সম্পর্কে ও উৎস',ic('<circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v5h1"/>')]];
 const nav=$('nav');NAV.forEach(([h,t,i])=>{const a=A(h,'',[]);a.innerHTML=i;a.append(E('span','',t));a.dataset.h=h;nav.append(a)});
@@ -217,7 +218,7 @@ async function about(){m.textContent='';const c=E('section','card about');
 // ---------- রাউটার ----------
 async function route(){nv(false);let h=location.hash||'#/';if(/^#\d+$/.test(h))h='#/page/'+h.slice(1);
  const [,r,x,y]=h.split('/');let res;
- try{res=r===undefined||r===''?await home():r==='surah'?await surahs():r==='juz'?await juz():r==='page'?(x?await reader(x):await pagePicker()):r==='ayah'?await ayah(x,y):r==='saved'?await savedPg():r==='about'?await about():await home()}
+ try{res=r===undefined||r===''?await home():r==='surah'?await surahs():r==='juz'?await juz():r==='page'?(x?await reader(x):await pagePicker()):r==='ayah'?await ayah(x,y):r==='shabd'?await SHABD(m,await META(),x,y):r==='saved'?await savedPg():r==='about'?await about():await home()}
  catch(e){m.textContent='কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।';console.error(e);res={title:'ডেইলি শিক্ষা'}}
  document.body.classList.toggle('rd',r==='page');if(r!=='page')curFit=null;
  $('ttl').textContent=res.title;document.title=res.title+' — ডেইলি শিক্ষা';const bk=$('bk');bk.hidden=!res.back;bk.onclick=()=>{location.hash=res.back};

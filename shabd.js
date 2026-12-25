@@ -1,0 +1,52 @@
+// মৌলিক শব্দার্থের কুরআন: অনুবাদ · আরবি · অর্থ · মৌলিক শব্দ
+(()=>{
+const bd=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),dig=s=>s.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const E=(t,c,x,a)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;for(const k in a||{})e.setAttribute(k,a[k]);return e};
+const C={};const J=u=>C[u]||(C[u]=fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()}).catch(e=>{delete C[u];throw e}));
+const SU=s=>J('data/shabd/'+String(s).padStart(3,'0')+'.json'),LM=()=>J('data/shabd/lemmas.json');
+const bare=s=>s.replace(/[\u064B-\u065F\u06D6-\u06ED\u0640\u08D3-\u08FF]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const forms=s=>{const b=bare(s);return [b.replace(/\u0670/g,''),b.replace(/و\u0670|ي\u0670|\u0670/g,'ا')]};
+const key=(l,r)=>r||l;
+const link=k=>'#/shabd/r/'+encodeURIComponent(k);
+function table(){const t=E('table','sq');const h=t.createTHead().insertRow();['অনুবাদ','আরবি','অর্থ','মৌলিক শব্দ'].forEach(x=>h.append(E('th','',x,{scope:'col'})));return t}
+function transCell(s,a,text){const d=E('td','tr');const i=E('div');i.append(E('a','ref',bd(s)+':'+bd(a),{href:`#/ayah/${s}/${a}`}),E('p','',text));d.append(i);return d}
+function wordCells(row,[ar,bn,l,r]){row.append(E('td','ar',ar),E('td','',bn||'—'));
+ const c=E('td'),a=E('a','rt',null,{href:link(key(l||ar,r))});a.append(E('span','ar',l||ar));if(r)a.append(E('small','ar',[...r].join(' ')));c.append(a);row.append(c)}
+async function home(m,M){const w=E('div'),sf=E('div','sf'),q=E('input','',null,{type:'search',placeholder:'যেকোনো শব্দ খুঁজুন: আরবি, ধাতু বা বাংলা অর্থ','aria-label':'শব্দ খুঁজুন'});sf.append(q);
+ const out=E('div','list two');w.append(sf,out);m.textContent='';m.append(w);
+ const surahs=()=>{out.textContent='';M.surahs.forEach(s=>{const a=E('a','card li',null,{href:'#/shabd/'+s.n}),t=E('div','t');t.append(E('b','',s.bn),E('small','',bd(s.ay)+' আয়াত'));a.append(E('span','no',bd(s.n)),t,E('span','ar',s.ar.replace('سورة ','')));out.append(a)})};
+ let n=0;q.oninput=async()=>{const v=q.value.trim(),id=++n;sessionStorage.sq=v;if(!v)return surahs();
+  const L=await LM();if(id!==n)return;const arab=/[\u0600-\u06FF]/.test(v),nv=arab?forms(v):[v.normalize()];
+  const hit=[];for(const x of L){const [l,r,bn,f]=x;let sc=0;
+   const list=arab?[l,r,...f]:bn;for(const s of list){const c=arab?forms(s):[s.normalize()];if(c.some(y=>nv.includes(y))){sc=2;break}if(c.some(y=>nv.some(z=>y.includes(z))))sc=1}
+   if(sc)hit.push([sc,x])}
+  hit.sort((a,b)=>b[0]-a[0]||b[1][4].length-a[1][4].length);out.textContent='';
+  if(!hit.length){out.append(E('p','em','এই শব্দ পাওয়া যায়নি। অন্য রূপ বা ধাতুর অক্ষর লিখে দেখুন।'));return}
+  hit.slice(0,60).forEach(([,[l,r,bn,,p]])=>{const a=E('a','card li',null,{href:link(key(l,r))}),t=E('div','t');t.append(E('b','',bn.slice(0,3).join(', ')),E('small','',bd(p.length)+' জায়গায়'));a.append(t,E('span','ar',l));out.append(a)});
+  if(hit.length>60)out.append(E('p','em',`আরও ${bd(hit.length-60)}টি ফল আছে। শব্দটি পুরো লিখুন।`))};
+ q.value=sessionStorage.sq||'';q.value?q.oninput():surahs();return {title:'মৌলিক শব্দার্থের কুরআন'}}
+async function surah(m,M,s,a){const S=M.surahs[s-1],D=await SU(s);
+ // পাতা ভাগ: প্রতি পাতায় প্রায় ১৫০ শব্দ, আয়াত ভাঙে না
+ const P=[[]];let c=0;D.forEach(x=>{if(c>=150){P.push([]);c=0}P[P.length-1].push(x);c+=x[2].length});
+ let i=Math.max(0,P.findIndex(p=>p.some(x=>x[0]==a)));
+ const draw=()=>{m.textContent='';const p=P[i],bar=E('div','pager');
+  const btn=(d,x)=>{const b=E('button','btn o',x,{type:'button'});b.disabled=!P[i+d];b.onclick=()=>{i+=d;draw();scrollTo(0,0)};return b};
+  const mid=E('div','mid');mid.append(E('b','',`সূরা ${S.bn}`),E('small','',`আয়াত ${bd(p[0][0])}–${bd(p[p.length-1][0])} / ${bd(S.ay)}`));
+  const go=E('input','',null,{inputmode:'numeric',placeholder:'আয়াত','aria-label':'আয়াত নম্বরে যান'});
+  go.onchange=()=>{const n=+dig(go.value),k=P.findIndex(y=>y.some(x=>x[0]==n));if(k<0)return;i=k;draw();document.getElementById('sq'+n).scrollIntoView()};
+  bar.append(btn(-1,'আগের'),mid,go,btn(1,'পরের'));const t=table();
+  p.forEach(([an,tr,ws])=>{const b=t.createTBody();b.id='sq'+an;ws.forEach((w,n)=>{const row=b.insertRow();if(!n){const d=transCell(s,an,tr);d.rowSpan=ws.length;row.append(d)}wordCells(row,w)})});
+  const end=E('div','an');end.append(btn(-1,'আগের অংশ'),btn(1,'পরের অংশ'));m.append(bar,t,end)};
+ draw();if(a)setTimeout(()=>document.getElementById('sq'+a)?.scrollIntoView());
+ return {title:`${S.bn} · শব্দার্থ`,back:'#/shabd'}}
+async function occur(m,M,k){const L=await LM(),hit=L.filter(x=>key(x[0],x[1])===k);
+ if(!hit.length){m.textContent='শব্দটি পাওয়া যায়নি।';return {title:'মৌলিক শব্দ',back:'#/shabd'}}
+ const refs=hit.flatMap(x=>x[4]).sort((a,b)=>a-b),root=hit[0][1];m.textContent='';
+ const h=E('section','card sqh');h.append(E('div','ar',root?[...root].join(' '):k),E('p','',`কুরআনে ${bd(refs.length)} জায়গায়`+(root?` · ${bd(hit.length)}টি মৌলিক রূপ`:'')));
+ const t=table(),b=t.createTBody(),more=E('button','btn','আরও দেখুন',{type:'button'});let at=0;
+ const add=async()=>{more.disabled=true;for(const r of refs.slice(at,at+=30)){const s=Math.floor(r/1e6),a=Math.floor(r/1e3)%1e3,x=(await SU(s)).find(y=>y[0]===a),row=b.insertRow();
+   const d=transCell(s,a,x[1]);d.querySelector('.ref').textContent=M.surahs[s-1].bn+' '+bd(s)+':'+bd(a);row.append(d);wordCells(row,x[2][r%1000])}
+  more.disabled=false;more.hidden=at>=refs.length};
+ more.onclick=add;const f=E('div','an');f.append(more);m.append(h,t,f);await add();return {title:'মৌলিক শব্দ',back:'#/shabd'}}
+window.SHABD=(m,M,x,y)=>x==='r'?occur(m,M,decodeURIComponent(y||'')):+x>=1&&+x<=114?surah(m,M,+x,+y||0):home(m,M);
+})();
