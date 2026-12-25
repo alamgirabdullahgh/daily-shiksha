@@ -166,6 +166,24 @@ footer.src{padding:0 14px 28px;max-width:860px;margin:0 auto;color:var(--mu);fon
 .sq tbody{scroll-margin-top:70px}
 .pno{text-align:center;font-size:14px;padding-top:14px}
 .zm{margin:0 0 8px;padding:4px 12px;font-size:13px}
+/* শব্দার্থের পূর্ণ-পর্দা পাতা */
+html:has(#sqv){overflow:hidden}body:has(#sqv) .dr-ufl{display:none!important}
+#sqv{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);z-index:24;background:#fff}
+.sqst{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sqpg,.sqshade,.sqflapw,.sqflap,.sqgl{position:absolute;inset:0}
+.sqpg{background:#fff;color:#111;overflow:hidden}.sqshade,.sqflapw{pointer-events:none}.sqshade{z-index:2}
+.sqflapw{z-index:4;filter:drop-shadow(0 0 9px rgba(0,0,0,.32))}.sqflapw[hidden],.sqshade[hidden]{display:none}
+.sqflap{transform-origin:0 0;background:#fff;will-change:transform,clip-path}
+.sqin{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;flex-direction:column;box-sizing:border-box;color:#111}
+.sqhd{flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;padding:0 6px}.sqhd b{font-size:18px}
+.sqhd button{width:42px;height:38px;border:0;background:none;color:#333;font-size:20px}
+.sqbd{flex:1;min-height:0;overflow:hidden auto;padding:0 5px;touch-action:pan-y}
+.sqft{flex:0 0 38px;display:flex;justify-content:center;align-items:center}.sqft button{border:0;background:none;color:#333;font-size:15px;padding:6px 18px}
+#sqv .sq{width:100%}#sqv .sq td{font-size:15px;line-height:22px;padding:2px 4px;overflow-wrap:anywhere}
+#sqv .sq td.ar,#sqv .sq td.rt{font-size:18px;line-height:29px}#sqv .sq td.ar{text-align:center}#sqv .sq td.bw{background:#f2dcdb}
+.sqin.probe{visibility:hidden;padding:0 5px}
+.sqgo{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:6;display:flex;gap:8px;padding:8px;background:#fff;color:#111;border:1px solid #999;border-radius:12px}
+.sqgo[hidden]{display:none}.sqgo input{width:130px;border:1px solid #999;border-radius:8px;padding:6px 10px;background:#fff;color:#111}
 #sqt{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:6px 16px;border-radius:99px;font-size:14px;z-index:50;white-space:nowrap}
 .sqh{padding:12px;text-align:center;margin-bottom:12px}.sqh .ar{font-size:32px;line-height:2;color:var(--gd);margin-bottom:8px}
 .sf input[type=search]:focus-visible{outline:0;border-color:var(--pr)}
