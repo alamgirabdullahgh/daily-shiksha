@@ -57,69 +57,35 @@ function units(s,D){const U=[];
     else row.append(E('td','mn'),E('td','rt'))})});
    U.push({a:an,el:b})})});
  return U}
-function cut(W,H,mx,my,nx,ny,sg){const r=[[0,0],[W,0],[W,H],[0,H]],o=[];
- for(let i=0;i<4;i++){const a=r[i],b=r[(i+1)%4],da=((a[0]-mx)*nx+(a[1]-my)*ny)*sg,db=((b[0]-mx)*nx+(b[1]-my)*ny)*sg;
-  if(da>=0)o.push(a);if(da*db<0){const t=da/(da-db);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}
- return o.length<3?'polygon(0 0,0 0,0 0)':'polygon('+o.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')'}
-// ডেইলি রুকিয়ার mushaf.js-এর ভাঁজ: বাঁ কিনারার বিন্দু আঙুলের সাথে গেলে কাগজ যে রেখায় ভাঁজ হয়
-function paint(t,x,y){const {W,H,y0}=t;
- x=Math.max(0,Math.min(2*W,x));
- y-=.055*(t.dir>0?x:2*W-x)*Math.min(1,(2*W-x)/W*(t.dir>0?1:0)+(t.dir>0?0:x/W));
- [0,H].forEach(cy=>{const dx=x-W,dy=y-cy,d=Math.hypot(dx,dy),m=Math.hypot(W,y0-cy);if(d>m){x=W+dx*m/d;y=cy+dy*m/d}});
- t.x=x;t.y=y;const vx=x,vy=y-y0,len=Math.hypot(vx,vy);
- if(len<1){t.up.style.clipPath='';t.flapw.hidden=t.shade.hidden=true;return}
- const nx=vx/len,ny=vy/len,mx=x/2,my=(y+y0)/2,k=mx*nx+my*ny;
- t.flapw.hidden=t.shade.hidden=false;
- t.up.style.clipPath=cut(W,H,mx,my,nx,ny,1);t.flap.style.clipPath=cut(W,H,mx,my,nx,ny,-1);
- t.flap.style.transform='matrix('+[1-2*nx*nx,-2*nx*ny,-2*nx*ny,1-2*ny*ny,2*k*nx,2*k*ny].join(',')+')';
- const ang=Math.atan2(nx,-ny)*180/Math.PI,L=Math.abs(W*nx)+Math.abs(H*ny),p=(mx-W/2)*nx+(my-H/2)*ny+L/2,w=Math.min(1,len/90),
-  g=s=>`linear-gradient(${ang}deg,${s.map(q=>q[0]+' '+(p+q[1]).toFixed(1)+'px').join(',')})`;
- t.gl.style.background=g([['rgba(0,0,0,0)',-80],['rgba(0,0,0,.04)',-44],['rgba(0,0,0,.015)',-24],['rgba(0,0,0,.19)',0]]);
- t.shade.style.clipPath=t.flap.style.clipPath;t.shade.style.background=g([['rgba(0,0,0,0)',-48*w],['rgba(0,0,0,.28)',0]])}
 async function surah(m,M,s,a){const S=M.surahs[s-1],D=await SU(s);
  await Promise.all(['16px "Hind Siliguri"','18px "Amiri Quran"'].map((f,i)=>document.fonts.load(f,i?'بِسْمِ':'আল্লাহ').catch(()=>{})));
- const v=E('div','',null,{id:'sqv'}),st=E('div','sqst');v.append(st);m.textContent='';m.append(v);
- let U=[],P=[],i=0,W=0,H=0,k=1,PW=520,T=null,raf=0;
+ const v=E('div','',null,{id:'sqv'}),st=E('div','mq-stage');v.append(st);m.textContent='';m.append(v);
+ let U=[],P=[],i=0,W=0,H=0,k=1,PW=520,F=null;
  const cols=()=>{const t=E('table','sq'),g=E('colgroup');[26,20,22,32].forEach(w=>{const c=E('col');c.style.width=w+'%';g.append(c)});t.append(g);return t};
  const btn=(c,x,label,fn)=>{const b=E('button',c,x,{type:'button','aria-label':label});b.onclick=fn;return b};
  const jump=()=>{const box=v.querySelector('.sqgo');box.hidden=!box.hidden;if(!box.hidden)box.querySelector('input').focus()};
- function sheet(n){const sh=E('div','sqpg'),in_=E('div','sqin');in_.style.cssText=`width:${PW}px;height:${H/k}px;transform:scale(${k})`;
+ function sheet(n){const sh=E('div','mq-sheet'),in_=E('div','sqin');in_.style.cssText=`width:${PW}px;height:${H/k}px;transform:scale(${k})`;
   const hd=E('div','sqhd');hd.append(btn('','‹','সূরা তালিকায় ফিরুন',()=>{location.hash='#/shabd'}),E('b','',`${bd(s)}। সূরা ${S.bn}`),btn('',big?'অ−':'অ+',big?'লেখা ছোট করুন':'লেখা বড় করুন',()=>{big=!big;layout(U[P[i][0]].a)}));
   const body=E('div','sqbd'),t=cols();P[n].forEach(j=>t.append(U[j].el.cloneNode(true)));body.append(t);
   const ft=E('div','sqft');ft.append(btn('',`${bd(n+1)} / ${bd(P.length)}`,'আয়াত নম্বরে যান',jump));
   in_.append(hd,body,ft);sh.append(in_);return sh}
  function mark(){const an=U[P[i][0]].a;history.replaceState(null,'',`#/shabd/${s}/${an}`)}
- function show(){st.textContent='';T=null;const p=sheet(i);p.classList.add('cur');st.append(p);mark()}
- function layout(at){cancelAnimationFrame(raf);W=st.clientWidth;H=st.clientHeight;if(!W)return;PW=big?420:520;k=Math.min(1.3,W/PW);PW=W/k;
+ function show(){F.stop();st.textContent='';const p=sheet(i);p.classList.add('mq-cur');st.append(p);mark()}
+ function layout(at){F.stop();W=st.clientWidth;H=st.clientHeight;if(!W)return;PW=big?420:520;k=Math.min(1.3,W/PW);PW=W/k;
   // মাপার জন্য লুকানো পাতায় সব ইউনিট বসিয়ে উচ্চতা নেওয়া
   const probe=E('div','sqin probe'),t=cols();probe.style.width=PW+'px';U.forEach(u=>t.append(u.el));probe.append(t);v.append(probe);
   const max=H/k-88;P=[[]];let h=0;U.forEach((u,j)=>{const x=u.el.offsetHeight;if(P[P.length-1].length&&h+x>max){P.push([]);h=0}P[P.length-1].push(j);h+=x});probe.remove();
   i=at>=999?P.length-1:Math.max(0,P.findIndex(p=>p.some(j=>U[j].a===at)));show()}
- function begin(dir,y0){const n=i+dir;if(n<0||n>=P.length)return false;
-  const cur=st.querySelector('.cur'),nw=sheet(n),up=dir>0?cur:nw,under=dir>0?nw:cur;under.style.zIndex=1;up.style.zIndex=3;st.append(nw);
-  const shade=E('div','sqshade'),flapw=E('div','sqflapw'),flap=E('div','sqflap'),gl=E('div','sqgl');flap.append(gl);flapw.append(flap);st.append(shade,flapw);
-  T={dir,n,cur,nw,up,shade,flapw,flap,gl,W:st.clientWidth,H:st.clientHeight,y0:Math.max(0,Math.min(st.clientHeight,y0)),x:0,y:y0};
-  paint(T,dir>0?0:2*T.W,T.y0);return true}
- function end(ok){const t=T;if(!t)return;T=null;cancelAnimationFrame(raf);t.shade.remove();t.flapw.remove();t.up.style.clipPath='';t.cur.style.zIndex=t.nw.style.zIndex='';
-  if(ok){t.cur.remove();t.nw.classList.add('cur');i=t.n;mark()}else t.nw.remove()}
- function settle(ok,ms){const t=T;if(!t)return;t.ok=ok;const tx=(t.dir>0)===ok?2*t.W:0,x0=t.x,y0=t.y,ty=t.y0,lift=ms?-t.H*.08:0,D=matchMedia('(prefers-reduced-motion:reduce)').matches?0:ms||Math.max(180,420*Math.abs(tx-x0)/(2*t.W));
-  if(!D)return end(ok);let t0=0;const step=now=>{if(T!==t)return;t0=t0||now;const q=Math.min(1,(now-t0)/D),e=ms?q*q*(3-2*q):1-Math.pow(1-q,3);paint(t,x0+(tx-x0)*e,y0+(ty-y0)*e+lift*Math.sin(Math.PI*e));if(q<1)raf=requestAnimationFrame(step);else end(ok)};raf=requestAnimationFrame(step)}
  // প্রথম/শেষ পাতা পেরোলে আগের/পরের সূরা
  const beyond=d=>{if(d>0&&s<114)location.hash=`#/shabd/${s+1}`;if(d<0&&s>1)location.hash=`#/shabd/${s-1}/999`};
- const turn=d=>{if(T)end(T.ok);if(!begin(d,st.clientHeight*.8))return beyond(d);settle(true,620)};
- let p=null,dragged=false;
- st.addEventListener('pointerdown',e=>{dragged=false;if(!e.isPrimary||e.button>0)return;if(T)end(T.ok);p={id:e.pointerId,x:e.clientX,y:e.clientY,top:st.getBoundingClientRect().top,dir:0,v:0,lx:e.clientX,lt:e.timeStamp}});
- st.addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id)return;let dx=e.clientX-p.x;const dy=e.clientY-p.y;
-  if(!p.dir){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;dragged=true;const d=dx>0?1:-1;if(!begin(d,p.y-p.top)){p=null;return beyond(d)}p.dir=d;p.x=e.clientX;dx=0;try{st.setPointerCapture(p.id)}catch(_){}}
-  if(!T){p=null;return}if(e.timeStamp>p.lt){p.v=(e.clientX-p.lx)/(e.timeStamp-p.lt);p.lx=e.clientX;p.lt=e.timeStamp}
-  paint(T,(p.dir>0?0:2*T.W)+2*dx,T.y0+dy*.45)});
- const up=e=>{if(!p||e.pointerId!==p.id)return;const q=p;p=null;if(!q.dir||!T)return;const done=q.dir>0?T.x/(2*T.W):1-T.x/(2*T.W),vel=e.timeStamp-q.lt<90?q.v*q.dir:0;settle(e.type!=='pointercancel'&&(vel>.35||(vel>-.35&&done>.3)))};
- st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+ F=FLIP({stage:st,page:()=>i+1,total:()=>P.length,sheet:n=>sheet(n-1),mark:n=>{i=n-1;mark()},beyond});
+ // টানার পরে ছোঁয়া যেন কপি না করে
+ let down=null,dragged=false;st.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];dragged=false});st.addEventListener('pointerup',e=>{dragged=!!down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>8});
  st.onclick=e=>{if(dragged)return;const d=e.target.closest('td');if(!d||e.target.closest('a,button'))return;const x=(d.querySelector('[data-c]')||d).textContent.trim();if(x)copy(x)};
  const go=E('div','sqgo'),inp=E('input','',null,{inputmode:'numeric',placeholder:`আয়াত ১–${bd(S.ay)}`,'aria-label':'আয়াত নম্বর'});go.hidden=true;
  const jumpTo=()=>{const n=+dig(inp.value);const x=P.findIndex(y=>y.some(j=>U[j].a===n));if(x<0)return toast('এই নম্বরের আয়াত নেই');i=x;go.hidden=true;inp.value='';show()};
  inp.onkeydown=e=>{if(e.key==='Enter')jumpTo()};go.append(inp,btn('btn','যান','আয়াতে যান',jumpTo));v.append(go);
- const key_=e=>{if(!v.isConnected)return removeEventListener('keydown',key_);if(e.target===inp)return;if(e.key==='ArrowLeft')turn(1);if(e.key==='ArrowRight')turn(-1)};addEventListener('keydown',key_);
+ const key_=e=>{if(!v.isConnected)return removeEventListener('keydown',key_);if(e.target===inp)return;if(e.key==='ArrowLeft')F.turn(1);if(e.key==='ArrowRight')F.turn(-1)};addEventListener('keydown',key_);
  let rw=0;const rs=()=>{if(!v.isConnected)return removeEventListener('resize',rs);clearTimeout(rw);rw=setTimeout(()=>{if(P[i]&&(st.clientWidth!==W||st.clientHeight!==H))layout(U[P[i][0]].a)},150)};addEventListener('resize',rs);
  U=units(s,D);layout(a||1);
  return {title:`${S.bn} · শব্দার্থ`,back:'#/shabd'}}

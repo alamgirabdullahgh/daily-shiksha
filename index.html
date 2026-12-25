@@ -169,15 +169,20 @@ footer.src{padding:0 14px 28px;max-width:860px;margin:0 auto;color:var(--mu);fon
 /* শব্দার্থের পূর্ণ-পর্দা পাতা */
 html:has(#sqv){overflow:hidden}body:has(#sqv) .dr-ufl{display:none!important}
 #sqv{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);z-index:24;background:#fff}
-.sqst{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.sqpg,.sqshade,.sqflapw,.sqflap,.sqgl{position:absolute;inset:0}
-.sqpg{background:#fff;color:#111;overflow:hidden}.sqshade,.sqflapw{pointer-events:none}.sqshade{z-index:2}
-.sqflapw{z-index:4;filter:drop-shadow(0 0 9px rgba(0,0,0,.32))}.sqflapw[hidden],.sqshade[hidden]{display:none}
-.sqflap{transform-origin:0 0;background:#fff;will-change:transform,clip-path}
+.mq-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;perspective:1800px}
+.mq-sheet{position:absolute;inset:0;display:flex;flex-direction:column;padding:8px 0 0;background:#fdfdf6;color:#1c1c1c;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.mq-stage{touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.mq-shade,.mq-flapw,.mq-flap,.mq-gl{position:absolute;inset:0;pointer-events:none}
+.mq-shade{z-index:2}
+.mq-flapw{z-index:4;filter:drop-shadow(0 0 9px rgba(0,0,0,.32))}
+.mq-flapw[hidden],.mq-shade[hidden]{display:none}
+.mq-flap{transform-origin:0 0;background:#fff;overflow:hidden;will-change:transform,clip-path}
+/* উপরেরগুলো ডেইলি রুকিয়ার mushaf.css থেকে; নিচে এই অ্যাপের মাপ */
+.mq-stage{position:absolute;inset:0}.mq-sheet{padding:0;background:#fff;color:#111}.mq-gl{position:absolute;inset:0}
 .sqin{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;flex-direction:column;box-sizing:border-box;color:#111}
 .sqhd{flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;padding:0 6px}.sqhd b{font-size:18px}
 .sqhd button{width:42px;height:38px;border:0;background:none;color:#333;font-size:20px}
-.sqbd{flex:1;min-height:0;overflow:hidden auto;padding:0 5px;touch-action:pan-y}
+.sqbd{flex:1;min-height:0;overflow:hidden;padding:0 5px}
 .sqft{flex:0 0 38px;display:flex;justify-content:center;align-items:center}.sqft button{border:0;background:none;color:#333;font-size:15px;padding:6px 18px}
 #sqv .sq{width:100%}#sqv .sq td{font-size:15px;line-height:22px;padding:2px 4px;overflow-wrap:anywhere}
 #sqv .sq td.ar,#sqv .sq td.rt{font-size:18px;line-height:29px}#sqv .sq td.ar{text-align:center}#sqv .sq td.bw{background:#f2dcdb}
@@ -204,4 +209,4 @@ html:has(#sqv){overflow:hidden}body:has(#sqv) .dr-ufl{display:none!important}
 </div></div>
 <div id="sh" hidden></div>
 <div class="dr-ufl" id="drUfl" hidden><button class="dr-ubtn" id="drUbtn" type="button"><span class="ph" id="drUph">Update</span><span class="pt" id="drUpt"></span></button></div>
-<script src="shabd.js"></script><script src="app.js"></script><script src="update.js"></script></body></html>
+<script src="flip.js"></script><script src="shabd.js"></script><script src="app.js"></script><script src="update.js"></script></body></html>
