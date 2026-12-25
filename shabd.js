@@ -10,8 +10,8 @@ const key=(l,r)=>r||l;
 const link=k=>'#/shabd/r/'+encodeURIComponent(k);
 function table(){const t=E('table','sq');const h=t.createTHead().insertRow();['অনুবাদ','আরবি','অর্থ','মৌলিক শব্দ'].forEach(x=>h.append(E('th','',x,{scope:'col'})));return t}
 function transCell(s,a,text){const d=E('td','tr');const i=E('div');i.append(E('a','ref',bd(s)+':'+bd(a),{href:`#/ayah/${s}/${a}`}),E('p','',text));d.append(i);return d}
-function wordCells(row,[ar,bn,l,r,x]){row.append(E('td','ar',ar),E('td','',bn||'—'));
- const c=E('td'),a=E('a','rt',null,{href:link(key(l||ar,r))});a.append(E('span','ar',l||ar));if(x)a.append(E('span','ar fx',x));if(r)a.append(E('small','ar',[...r].join(' ')));c.append(a);row.append(c)}
+function wordCells(row,[ar,bn,l,r,x,bw]){row.append(E('td','ar',ar),E('td',bw?'bw':'',bn||'—'));
+ const c=E('td',bw?'bw':''),a=E('a','rt',null,{href:link(key(l||ar,r))});a.append(E('span','ar',l||ar));if(x)a.append(E('span','ar fx',x));if(r)a.append(E('small','ar',[...r].join(' ')));c.append(a);row.append(c)}
 async function home(m,M){const w=E('div'),sf=E('div','sf'),q=E('input','',null,{type:'search',placeholder:'যেকোনো শব্দ খুঁজুন: আরবি, ধাতু বা বাংলা অর্থ','aria-label':'শব্দ খুঁজুন'});sf.append(q);
  const out=E('div','list two');w.append(sf,out);m.textContent='';m.append(w);
  const surahs=()=>{out.textContent='';M.surahs.forEach(s=>{const a=E('a','card li',null,{href:'#/shabd/'+s.n}),t=E('div','t');t.append(E('b','',s.bn),E('small','',bd(s.ay)+' আয়াত'));a.append(E('span','no',bd(s.n)),t,E('span','ar',s.ar.replace('سورة ','')));out.append(a)})};
@@ -35,8 +35,9 @@ async function surah(m,M,s,a){const S=M.surahs[s-1],D=await SU(s);
   const go=E('input','',null,{inputmode:'numeric',placeholder:'আয়াত','aria-label':'আয়াত নম্বরে যান'});
   go.onchange=()=>{const n=+dig(go.value),k=P.findIndex(y=>y.some(x=>x[0]==n));if(k<0)return;i=k;draw();document.getElementById('sq'+n).scrollIntoView()};
   bar.append(btn(-1,'আগের'),mid,go,btn(1,'পরের'));const t=table();
-  p.forEach(([an,tr,ws])=>{const b=t.createTBody();b.id='sq'+an;ws.forEach((w,n)=>{const row=b.insertRow();if(!n){const d=transCell(s,an,tr);d.rowSpan=ws.length;row.append(d)}wordCells(row,w)})});
-  const end=E('div','an');end.append(btn(-1,'আগের অংশ'),btn(1,'পরের অংশ'));m.append(bar,t,end)};
+  p.forEach(([an,tr,ws,ph])=>{const b=t.createTBody();b.id='sq'+an;let next=0,left=ph?[...ph]:[[ws.length,tr]];ws.forEach((w,n)=>{const row=b.insertRow();if(n===next){const [c,text]=left.shift(),d=transCell(s,an,text);d.rowSpan=c;next+=c;row.append(d)}wordCells(row,w)})});
+  const note=E('p','em','রঙিন ঘর: বই থেকে নেওয়া। সাদা ঘর: অ্যাপের আগের তথ্য, বই থেকে এখনো তোলা বা মেলানো হয়নি।');
+  const end=E('div','an');end.append(btn(-1,'আগের অংশ'),btn(1,'পরের অংশ'));m.append(bar,note,t,end)};
  draw();if(a)setTimeout(()=>document.getElementById('sq'+a)?.scrollIntoView());
  return {title:`${S.bn} · শব্দার্থ`,back:'#/shabd'}}
 async function occur(m,M,k){const L=await LM(),hit=L.filter(x=>key(x[0],x[1])===k);

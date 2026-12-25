@@ -25,6 +25,18 @@ for (s,a),x in sorted(ay.items()):
         ws[n]=[ar,bn,l,r]+([x_] if x_ else [])
         e=lem.setdefault((l or ar,r),[{},{},[]])
         e[0][bn]=e[0].get(bn,0)+1; e[1][ar]=1; e[2].append(s*1000000+a*1000+n)
+# বই থেকে হাতে তোলা ঘর: একই লেমা+ধাতু যেখানে আছে সব জায়গায় বসে
+B=json.load(open('sources/book/fatiha.json'))
+src={x[0]:x[2] for x in su[1]}
+K={}
+for k,v in B['words'].items():
+    a,i=map(int,k.split(':')); w=src[a][i-1]; K[w[2],w[3]]=v
+for v in su.values():
+    for x in v:
+        for n,w in enumerate(x[2]):
+            if (w[2],w[3]) in K: m,f=K[w[2],w[3]]; x[2][n]=[w[0],m,f,w[3],'',1]
+for x in su[1]:
+    x.append(B['trans'][str(x[0])]); assert sum(c for c,_ in x[3])==len(x[2]),x[0]
 for s,v in su.items(): dump('data/shabd/%03d.json'%s,v)
 dump('data/shabd/lemmas.json',[[l,r,sorted(m,key=m.get,reverse=True),list(f),p] for (l,r),(m,f,p) in lem.items()])
 print(len(su),len(ay),sum(len(e[2]) for e in lem.values()),len(lem))
