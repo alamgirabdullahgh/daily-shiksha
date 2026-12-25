@@ -154,17 +154,16 @@ footer.src{padding:0 14px 28px;max-width:860px;margin:0 auto;color:var(--mu);fon
 }
 @media(max-width:420px){main{padding-inline:10px}.hero .big{font-size:21px}}
 /* মৌলিক শব্দার্থের সারণি */
-.sq{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--pg);border-top:1px solid var(--bd);border-left:1px solid var(--bd)}
-.sq th,.sq td{border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:6px;overflow-wrap:anywhere;text-align:center;vertical-align:middle}
-.sq th{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:4;background:var(--pr);color:var(--on);font-size:13.5px;font-weight:600}
-.sq th:first-child{width:34%}.sq th:nth-child(2),.sq th:nth-child(4){width:23%}
-.sq tbody{scroll-margin-top:100px}.sq tbody tr:last-child td,.sq tbody td.tr{border-bottom:2px solid var(--gd)}
-.sq td{font-size:14.5px;line-height:1.5}.sq td.ar{font-size:23px;line-height:2}
-.sq td.tr{text-align:left;vertical-align:top;font-size:14px}.sq td.tr div{position:sticky;top:calc(96px + env(safe-area-inset-top))}
-.sq .ref{display:inline-block;color:var(--gd);font-weight:600;padding-bottom:2px}
-.rt{display:block;color:var(--pr)}.rt span{display:block;font-size:20px;line-height:1.9}.rt small{display:block;color:var(--mu);font-size:15px}
-.sq td.bw{background:color-mix(in srgb,#c2606a 16%,var(--pg))}
-.rt span.fx{font-size:17px}
+.sq{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--pg);-webkit-user-select:text;user-select:text}
+.sq caption{font-weight:600;font-size:16px;padding:0 0 6px}
+.sq td{border:1px dotted var(--mu);padding:2px 4px;vertical-align:top;overflow-wrap:anywhere;font-size:12.5px;line-height:1.45}
+.sq td.ar,.sq td.rt{text-align:right;direction:rtl;font-family:"Amiri Quran","Amiri",serif;font-size:16px;line-height:1.85}
+.sq td.mn{text-align:right}.sq .ref{white-space:nowrap}
+.sq tr.bw td,.sq td.bw{background:color-mix(in srgb,#c2606a 20%,var(--pg))}
+.sq .all{font-family:system-ui;color:var(--pr);font-size:13px;padding:0 3px}
+.sq tbody{scroll-margin-top:70px}
+.sq+.an,.sq~.an{margin-top:10px}
+#sqt{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:6px 16px;border-radius:99px;font-size:14px;z-index:50;white-space:nowrap}
 .sqh{padding:12px;text-align:center;margin-bottom:12px}.sqh .ar{font-size:32px;line-height:2;color:var(--gd);margin-bottom:8px}
 .sf input[type=search]:focus-visible{outline:0;border-color:var(--pr)}
 .pager .btn:disabled{opacity:.4}.pager input::placeholder{font-size:12px}
