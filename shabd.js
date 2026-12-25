@@ -15,7 +15,7 @@ function table(){const t=E('table','sq'),g=E('colgroup');[31,26,18,25].forEach(w
  t.onclick=e=>{const d=e.target.closest('td');if(!d||e.target.closest('a')||String(getSelection()))return;copy((d.querySelector('[data-c]')||d).textContent.trim())};return t}
 function transCell(s,a,text){const d=E('td','tr'),p=E('p'),x=E('span','',text,{'data-c':''});p.append(x,' ',E('a','ref',`(${bd(s)}-${bd(a)})`,{href:`#/ayah/${s}/${a}`}));d.append(p);return d}
 function wordCells(row,[ar,bn,l,r,x,bw]){if(bw)row.className='bw';row.append(E('td','ar',ar),E('td','mn',bn||'—'));
- const c=E('td','rt');c.append(E('span','',x?l+' '+x:l||ar,{'data-c':''}),' ',E('a','all','⋯',{href:link(key(l||ar,r)),'aria-label':'কুরআনে আর কোথায় আছে'}));row.append(c)}
+ const c=E('td','rt');c.append(E('span','',x?l+' '+x:l||ar,{'data-c':''}),' ',E('a','all','⋯',{href:link(key(l||ar,r)),'aria-label':'কুরআনে আর কোথায় আছে'}));if(r)c.append(E('small','',[...r].join(' ')));row.append(c)}
 async function home(m,M){const w=E('div'),sf=E('div','sf'),q=E('input','',null,{type:'search',placeholder:'যেকোনো শব্দ খুঁজুন: আরবি, ধাতু বা বাংলা অর্থ','aria-label':'শব্দ খুঁজুন'});sf.append(q);
  const out=E('div','list two');w.append(sf,out);m.textContent='';m.append(w);
  const surahs=()=>{out.textContent='';M.surahs.forEach(s=>{const a=E('a','card li',null,{href:'#/shabd/'+s.n}),t=E('div','t');t.append(E('b','',s.bn),E('small','',bd(s.ay)+' আয়াত'));a.append(E('span','no',bd(s.n)),t,E('span','ar',s.ar.replace('سورة ','')));out.append(a)})};
