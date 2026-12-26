@@ -5,7 +5,7 @@
 #   সূরা|আয়াত|কুরআনের শব্দ (হরকত ছাড়া চলবে)|চাবি|অর্থ|মৌলিক শব্দ
 #   U|সূরা|আয়াত   (এই আয়াত পর্যন্ত বইয়ের সব গোলাপি সারি তোলা শেষ)
 import json,re,sys
-def nn(s): return re.sub('[اأإآءئؤٱ]','',re.sub(r'[^\u0621-\u064A\u0671]','',s)).replace('ى','ي')
+def nn(s): return re.sub('[اأإآءئؤٱـ]','',re.sub(r'[^\u0621-\u064A\u0671]','',s)).replace('ى','ي')
 B=json.load(open('sources/book/rows.json'));P={};su={};bad=[]
 for l in open(sys.argv[1]).read().split('\n'):
     if not l.strip(): continue
