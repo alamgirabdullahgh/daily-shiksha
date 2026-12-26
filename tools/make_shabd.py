@@ -28,9 +28,8 @@ for (s,a),x in sorted(ay.items()):
 # বইয়ের (আল-কুরআন.pdf, Daily-Quran রিপো) গোলাপি সারি, হাতে তোলা: [সূরা,আয়াত,শব্দ-ক্রম,আরবি,অনুবাদ,অর্থ,মৌলিক শব্দ]
 B=json.load(open('sources/book/rows.json'))
 K={};BR=collections.defaultdict(list)
-for s,a,i,ar,tr,mn,rt in B['rows']:
-    w=next(x for x in su[s] if x[0]==a)[2][i-1]; K[w[2],w[3]]=(mn,rt); BR[s,a].append([ar,tr,mn,rt,w[3],w[2] or w[0]])
-    print(s,a,w[0],w[3],'→',rt)
+for s,a,i,ar,tr,mn,rt in sorted(B['rows'],key=lambda r:r[:3]):
+    w=next(x for x in su[s] if x[0]==a)[2][i-1]; (w[2] and K.setdefault((w[2],w[3]),(mn,rt))); BR[s,a].append([ar,tr,mn,rt,w[3],w[2] or w[0]])
 for s,v in su.items():
     for x in v:
         for n,w in enumerate(x[2]):
