@@ -39,19 +39,21 @@ async function home(m,M){const w=E('div'),sf=E('div','sf'),q=E('input','',null,{
 // বাকি সূরায় ওয়াকফ-চিহ্ন বা ৪ শব্দে আয়াতাংশ ভাগ হয়, প্রতিটি শব্দের অর্থ ও মৌলিক শব্দ থাকে।
 const WQ=/[\u06D6-\u06DC]/;
 function units(s,D){const U=[];
- D.forEach(([an,tr,ws,ph])=>{let gs=[];
-  if(ph){let at=0;ph.forEach(([c,text])=>{const g=ws.slice(at,at+=c);gs.push({w:g,rows:g.filter(x=>x[5]),tr:text})})}
-  else{let g=[];ws.forEach((w,n)=>{g.push(w);if(g.length>=4||WQ.test(w[0])||n===ws.length-1){gs.push({w:g,rows:g});g=[]}})}
+ D.forEach(([an,tr,ws,book])=>{const gs=[];
+  // বই থেকে তোলা আয়াত: বইয়ের গোলাপি সারিগুলোই হুবহু
+  if(book){book.forEach(([ar,text,mn,rt,r,key_])=>{const b=E('tbody'),row=b.insertRow();row.className='bw';const c=E('td','rt');
+    c.append(E('span','',rt,{'data-c':''}),' ',E('a','all',r?[...r].join(' '):'⋯',{href:link(r||key_),'aria-label':'কুরআনে আর কোথায় আছে'}));
+    row.append(transCell(s,an,text),E('td','ar',ar),E('td','mn',mn),c);U.push({a:an,el:b})});return}
+  {let g=[];ws.forEach((w,n)=>{g.push(w);if(g.length>=4||WQ.test(w[0])||n===ws.length-1){gs.push({w:g,rows:g});g=[]}})}
   // ইউনিট = যেটুকু এক পাতায় ভাঙবে না
-  const parts=[];if(ph)gs.forEach(g=>parts.push([g]));
-  else{let p=[],n=0;gs.forEach(g=>{if(n&&n+g.w.length>12){parts.push(p);p=[];n=0}p.push(g);n+=g.w.length});parts.push(p)}
+  const parts=[];{let p=[],n=0;gs.forEach(g=>{if(n&&n+g.w.length>12){parts.push(p);p=[];n=0}p.push(g);n+=g.w.length});parts.push(p)}
   // লম্বা অনুবাদ সরু ঘরে পাতা ছাড়িয়ে যায়: তাই আগে পুরো প্রস্থের সারিতে, টুকরো করে
-  const long=!ph&&tr.length>220;
+  const long=tr.length>220;
   if(long){const bits=tr.match(/[^,;।?!]+[,;।?!]*\s*/g)||[tr],out=[''];bits.forEach(x=>{if(out[out.length-1]&&out[out.length-1].length+x.length>300)out.push('');out[out.length-1]+=x});
    out.forEach((text,n)=>{const b=E('tbody'),d=n===out.length-1?transCell(s,an,text.trim()):E('td','tr',text.trim());d.colSpan=4;b.insertRow().append(d);U.push({a:an,el:b})})}
   parts.forEach((p,k)=>{const b=E('tbody');let first=true;const total=p.reduce((t,g)=>t+(g.rows.length||1),0);
    p.forEach(g=>{const rows=g.rows.length?g.rows:[null];rows.forEach((w,n)=>{const row=b.insertRow();
-    if(!n&&(ph||first)){const text=ph?g.tr:k||long?'':tr,d=text?transCell(s,an,text):E('td','tr');d.rowSpan=ph?rows.length:total;row.append(d);first=false}
+    if(!n&&first){const text=k||long?'':tr,d=text?transCell(s,an,text):E('td','tr');d.rowSpan=total;row.append(d);first=false}
     if(!n){const d=E('td','ar',g.w.map(x=>x[0]).join(' '));d.rowSpan=rows.length;row.append(d)}
     if(w){const tmp=E('tr');wordCells(tmp,w);if(w[5])[...tmp.children].slice(1).forEach(x=>x.classList.add('bw'));row.append(...[...tmp.children].slice(1))}
     else row.append(E('td','mn'),E('td','rt'))})});
@@ -61,7 +63,7 @@ async function surah(m,M,s,a){const S=M.surahs[s-1],D=await SU(s);
  await Promise.all(['16px "Hind Siliguri"','18px "Amiri Quran"'].map((f,i)=>document.fonts.load(f,i?'بِسْمِ':'আল্লাহ').catch(()=>{})));
  const v=E('div','',null,{id:'sqv'}),st=E('div','mq-stage');v.append(st);m.textContent='';m.append(v);
  let U=[],P=[],i=0,W=0,H=0,k=1,PW=520,F=null;
- const cols=()=>{const t=E('table','sq'),g=E('colgroup');[26,20,22,32].forEach(w=>{const c=E('col');c.style.width=w+'%';g.append(c)});t.append(g);return t};
+ const cols=()=>{const t=E('table','sq'),g=E('colgroup');(D.some(x=>x[3])?[31,30,17,22]:[26,20,22,32]).forEach(w=>{const c=E('col');c.style.width=w+'%';g.append(c)});t.append(g);return t};
  const btn=(c,x,label,fn)=>{const b=E('button',c,x,{type:'button','aria-label':label});b.onclick=fn;return b};
  const jump=()=>{const box=v.querySelector('.sqgo');box.hidden=!box.hidden;if(!box.hidden)box.querySelector('input').focus()};
  function sheet(n){const sh=E('div','mq-sheet'),in_=E('div','sqin');in_.style.cssText=`width:${PW}px;height:${H/k}px;transform:scale(${k})`;
@@ -75,15 +77,17 @@ async function surah(m,M,s,a){const S=M.surahs[s-1],D=await SU(s);
   // মাপার জন্য লুকানো পাতায় সব ইউনিট বসিয়ে উচ্চতা নেওয়া
   const probe=E('div','sqin probe'),t=cols();probe.style.width=PW+'px';U.forEach(u=>t.append(u.el));probe.append(t);v.append(probe);
   const max=H/k-88;P=[[]];let h=0;U.forEach((u,j)=>{const x=u.el.offsetHeight;if(P[P.length-1].length&&h+x>max){P.push([]);h=0}P[P.length-1].push(j);h+=x});probe.remove();
-  i=at>=999?P.length-1:Math.max(0,P.findIndex(p=>p.some(j=>U[j].a===at)));show()}
+  i=at>=999?P.length-1:Math.max(0,P.findIndex(p=>p.some(j=>U[j].a>=at)));show()}
  // প্রথম/শেষ পাতা পেরোলে আগের/পরের সূরা
  const beyond=d=>{if(d>0&&s<114)location.hash=`#/shabd/${s+1}`;if(d<0&&s>1)location.hash=`#/shabd/${s-1}/999`};
  F=FLIP({stage:st,page:()=>i+1,total:()=>P.length,sheet:n=>sheet(n-1),mark:n=>{i=n-1;mark()},beyond});
  // টানার পরে ছোঁয়া যেন কপি না করে
  let down=null,dragged=false;st.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];dragged=false});st.addEventListener('pointerup',e=>{dragged=!!down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>8});
- st.onclick=e=>{if(dragged)return;const d=e.target.closest('td');if(!d||e.target.closest('a,button'))return;const x=(d.querySelector('[data-c]')||d).textContent.trim();if(x)copy(x)};
+ // টানার পরে লিংক বা বোতামও যেন না চলে
+ st.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopPropagation()}},true);st.ondragstart=e=>e.preventDefault();
+ st.onclick=e=>{const d=e.target.closest('td');if(!d||e.target.closest('a,button'))return;const x=(d.querySelector('[data-c]')||d).textContent.trim();if(x)copy(x)};
  const go=E('div','sqgo'),inp=E('input','',null,{inputmode:'numeric',placeholder:`আয়াত ১–${bd(S.ay)}`,'aria-label':'আয়াত নম্বর'});go.hidden=true;
- const jumpTo=()=>{const n=+dig(inp.value);const x=P.findIndex(y=>y.some(j=>U[j].a===n));if(x<0)return toast('এই নম্বরের আয়াত নেই');i=x;go.hidden=true;inp.value='';show()};
+ const jumpTo=()=>{const n=+dig(inp.value);const x=n>=1&&n<=S.ay?P.findIndex(y=>y.some(j=>U[j].a>=n)):-1;if(x<0)return toast('এই নম্বরের আয়াত নেই');i=x;go.hidden=true;inp.value='';show()};
  inp.onkeydown=e=>{if(e.key==='Enter')jumpTo()};go.append(inp,btn('btn','যান','আয়াতে যান',jumpTo));v.append(go);
  const key_=e=>{if(!v.isConnected)return removeEventListener('keydown',key_);if(e.target===inp)return;if(e.key==='ArrowLeft')F.turn(1);if(e.key==='ArrowRight')F.turn(-1)};addEventListener('keydown',key_);
  let rw=0;const rs=()=>{if(!v.isConnected)return removeEventListener('resize',rs);clearTimeout(rw);rw=setTimeout(()=>{if(P[i]&&(st.clientWidth!==W||st.clientHeight!==H))layout(U[P[i][0]].a)},150)};addEventListener('resize',rs);

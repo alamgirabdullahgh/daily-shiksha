@@ -58,7 +58,7 @@ window.FLIP=function(O){
  function drag(){
   var st=O.stage,p=null;
   st.addEventListener("pointerdown",function(e){
-   if(!e.isPrimary||e.button>0||!e.target.closest(".mq-stage")||e.target.closest("button,a,input"))return;
+   if(!e.isPrimary||e.button>0||!e.target.closest(".mq-stage"))return;
    if(TR)end(TR.busy===1);
    var r=O.stage.getBoundingClientRect();p={id:e.pointerId,x:e.clientX,y:e.clientY,top:r.top,dir:0,v:0,lx:e.clientX,lt:e.timeStamp}});
   st.addEventListener("pointermove",function(e){

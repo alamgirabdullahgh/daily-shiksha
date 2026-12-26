@@ -25,18 +25,17 @@ for (s,a),x in sorted(ay.items()):
         ws[n]=[ar,bn,l,r]+([x_] if x_ else [])
         e=lem.setdefault((l or ar,r),[{},{},[]])
         e[0][bn]=e[0].get(bn,0)+1; e[1][ar]=1; e[2].append(s*1000000+a*1000+n)
-# বই থেকে হাতে তোলা ঘর: একই লেমা+ধাতু যেখানে আছে সব জায়গায় বসে
-B=json.load(open('sources/book/fatiha.json'))
-src={x[0]:x[2] for x in su[1]}
-K={}
-for k,v in B['words'].items():
-    a,i=map(int,k.split(':')); w=src[a][i-1]; K[w[2],w[3]]=v
-for v in su.values():
+# বইয়ের (আল-কুরআন.pdf, Daily-Quran রিপো) গোলাপি সারি, হাতে তোলা: [সূরা,আয়াত,শব্দ-ক্রম,আরবি,অনুবাদ,অর্থ,মৌলিক শব্দ]
+B=json.load(open('sources/book/rows.json'))
+K={};BR=collections.defaultdict(list)
+for s,a,i,ar,tr,mn,rt in B['rows']:
+    w=next(x for x in su[s] if x[0]==a)[2][i-1]; K[w[2],w[3]]=(mn,rt); BR[s,a].append([ar,tr,mn,rt,w[3],w[2] or w[0]])
+    print(s,a,w[0],w[3],'→',rt)
+for s,v in su.items():
     for x in v:
         for n,w in enumerate(x[2]):
             if (w[2],w[3]) in K: m,f=K[w[2],w[3]]; x[2][n]=[w[0],m,f,w[3],'',1]
-for x in su[1]:
-    x.append(B['trans'][str(x[0])]); assert sum(c for c,_ in x[3])==len(x[2]),x[0]
+        if x[0]<=B['upto'].get(str(s),0): x.append(BR[s,x[0]])
 for s,v in su.items(): dump('data/shabd/%03d.json'%s,v)
 dump('data/shabd/lemmas.json',[[l,r,sorted(m,key=m.get,reverse=True),list(f),p] for (l,r),(m,f,p) in lem.items()])
 print(len(su),len(ay),sum(len(e[2]) for e in lem.values()),len(lem))
